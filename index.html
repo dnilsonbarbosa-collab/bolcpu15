@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#ffffff">
     <title>Relatório de Serviço - 15º BPM</title>
     
     <style>
@@ -1392,6 +1392,196 @@
             padding: 1px 0;
         }
 
+
+        /* ============================================================
+           NOVO ESTILO DO RELATÓRIO GERADO (aba Relatório Inicial)
+           Cabeçalho branco/preto/vermelho, cards claros com sombra,
+           fontes grandes e padronizadas, sem quebras de linha.
+           Padrão único: títulos, textos, nomes, números/SEM e TOTAL
+           sempre no mesmo padrão em todos os cards (escala fluida).
+           ============================================================ */
+        #report-preview {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(180deg, #f2f5f8 0%, #e9eef3 100%);
+            color: #1c2733;
+            padding: 8px;
+            border-radius: 10px;
+            box-sizing: border-box;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+        }
+        #report-preview * { box-sizing: border-box; font-family: inherit !important; }
+        #report-preview::before { display: none; }
+
+        /* Cabeçalho branco / preto / vermelho */
+        #report-preview .wp-header {
+            background: linear-gradient(to bottom, #ffffff 0%, #ffffff 93%, #111113 93%, #111113 96%, #c6202b 96%, #c6202b 100%);
+            margin: -8px -8px 8px;
+            padding: 14px 14px 17px;
+            border-bottom: none;
+            text-align: left;
+        }
+        #report-preview .wp-header-main { display: flex; align-items: center; gap: 11px; }
+        #report-preview .wp-brasao-container { flex: 0 0 auto; margin: 0; display: block; }
+        #report-preview .wp-brasao {
+            width: clamp(46px, 14vw, 64px); height: clamp(46px, 14vw, 64px);
+            background: #ffffff; border: 1px solid #e0e2e6; border-radius: 12px; padding: 4px;
+        }
+        #report-preview .wp-header-text { flex: 1 1 auto; min-width: 0; }
+        #report-preview .wp-title {
+            font-size: clamp(13.5px, 4.25vw, 19px); font-weight: 900; color: #111113;
+            letter-spacing: 0; line-height: 1.15; white-space: nowrap; text-transform: uppercase;
+        }
+        #report-preview .wp-subtitle {
+            font-size: clamp(10px, 3.3vw, 14px); font-weight: 800; color: #c6202b;
+            margin-top: 2px; white-space: nowrap; text-transform: uppercase;
+        }
+        #report-preview .wp-info {
+            display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+            margin: 8px 0 0; font-size: clamp(10.5px, 2.7vw, 12.5px); font-weight: 600; color: #111113;
+        }
+        #report-preview .wp-oficiais { display: flex; gap: 6px; flex-wrap: nowrap; }
+        #report-preview .wp-info-item {
+            display: flex; align-items: center; gap: 5px; white-space: nowrap;
+            background: #f3f4f6; border: 1px solid #dfe3e8; border-radius: 999px; padding: 4px 9px 4px 7px;
+        }
+        #report-preview .wp-info-item.cpu { background: #111113; border-color: #111113; color: #ffffff; font-weight: 800; }
+        #report-preview .wp-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: #c6202b; flex: 0 0 auto; }
+
+        /* Cards */
+        #report-preview .wp-section {
+            background: #ffffff; border: 1px solid #dbe2eb; border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(15,35,60,0.08);
+            margin-bottom: 8px; overflow: hidden; display: flex; flex-direction: column;
+        }
+        #report-preview .wp-section-title {
+            background: #ffffff; color: #0d2642; display: flex; align-items: center; gap: 6px;
+            height: auto; line-height: 1.2; padding: 9px 8px 7px;
+            border-bottom: 1px solid #e4eaf0;
+            font-size: clamp(11px, 2.85vw, 13.5px); font-weight: 900; letter-spacing: 0.2px;
+            text-transform: uppercase; white-space: nowrap; overflow: hidden;
+        }
+        #report-preview .wp-accent { width: 4px; height: 16px; border-radius: 2px; background: #c9a227; flex: 0 0 auto; }
+        #report-preview .wp-accent.teal { background: #126e6e; }
+        #report-preview .wp-accent.red { background: #be232d; }
+        #report-preview .wp-title-text { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+        #report-preview .wp-total {
+            background: #0d2642; color: #ffffff; border-radius: 999px; padding: 3px 7px;
+            font-size: clamp(8px, 2.1vw, 10px); font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; flex: 0 0 auto;
+        }
+        #report-preview .wp-content {
+            padding: 5px 8px 8px; font-size: clamp(10.5px, 2.7vw, 13px); flex: 1 1 auto;
+            display: flex; flex-direction: column;
+        }
+
+        /* Linhas padronizadas */
+        #report-preview .wp-companhia-list,
+        #report-preview .wp-guarda-list {
+            display: flex; flex-direction: column; flex: 1 1 auto; justify-content: space-evenly; gap: 0;
+        }
+        #report-preview .wp-companhia-item,
+        #report-preview .wp-permanente-item,
+        #report-preview .wp-forum,
+        #report-preview .wp-guarda-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            padding: 4.5px 0; border-bottom: 1px solid #eef2f6;
+            font-size: clamp(10.5px, 2.7vw, 13px); line-height: 1.25; white-space: nowrap;
+        }
+        #report-preview .wp-companhia-item:last-child,
+        #report-preview .wp-permanente-item:last-child,
+        #report-preview .wp-forum:last-child,
+        #report-preview .wp-guarda-item:last-child { border-bottom: none; }
+        #report-preview .wp-local-name,
+        #report-preview .wp-perm-label,
+        #report-preview .wp-forum-name {
+            font-weight: 600; color: #1c2733; font-size: clamp(10.5px, 2.7vw, 13px);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        #report-preview .wp-local-dots { display: none; }
+        #report-preview .wp-local-qtd,
+        #report-preview .wp-status-com,
+        #report-preview .wp-status-sem {
+            min-width: 28px; text-align: center; justify-content: center;
+            background: #e8eef6; color: #0d2642; border-radius: 999px; padding: 2.5px 6px;
+            font-size: clamp(9.5px, 2.45vw, 11.5px); font-weight: 900; flex: 0 0 auto; white-space: nowrap;
+        }
+        #report-preview .wp-local-qtd.sem,
+        #report-preview .wp-status-sem { background: #fde8e9; color: #be232d; }
+        #report-preview .wp-perm-value {
+            font-weight: 700; color: #1c2733; font-size: clamp(10.5px, 2.7vw, 13px); text-align: right; white-space: nowrap;
+        }
+        #report-preview .wp-perm-value.sem {
+            background: #fde8e9; color: #be232d; border-radius: 999px; padding: 2.5px 8px;
+            font-size: clamp(9.5px, 2.45vw, 11.5px); font-weight: 900;
+        }
+        #report-preview .wp-guarda-item { justify-content: flex-start; gap: 7px; font-weight: 600; color: #1c2733; }
+        #report-preview .wp-guarda-item::before {
+            content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c9a227; flex: 0 0 auto;
+        }
+
+        /* Grades 2 colunas iguais, cards com a mesma altura na linha */
+        #report-preview .wp-comp-grid,
+        #report-preview .wp-bloco2-grid,
+        #report-preview .wp-bloco3-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+            margin-bottom: 8px; align-items: stretch;
+        }
+        #report-preview .wp-comp-grid .wp-section,
+        #report-preview .wp-bloco2-grid .wp-section,
+        #report-preview .wp-bloco3-grid .wp-section { margin-bottom: 0; }
+        #report-preview .wp-bloco2-grid .wp-section.permanentes-section { grid-row: 1 / span 2; grid-column: 1; }
+        #report-preview .wp-bloco2-grid .wp-section.permanentes-section .wp-content { justify-content: space-evenly; }
+        #report-preview .wp-bloco2-grid .wp-section.semoto-section { grid-row: 1; grid-column: 2; }
+        #report-preview .wp-bloco2-grid .wp-section.reserva-section { grid-row: 2; grid-column: 2; }
+        #report-preview .wp-bloco3-grid .wp-content { justify-content: space-evenly; }
+
+        /* SEMOTO / RESERVA em uma linha: título + nome em cápsula */
+        #report-preview .wp-section.semoto-section,
+        #report-preview .wp-section.reserva-section {
+            flex-direction: row; align-items: center; padding-right: 8px; min-height: 46px;
+        }
+        #report-preview .semoto-section .wp-section-title,
+        #report-preview .reserva-section .wp-section-title {
+            flex: 1 1 auto; border-bottom: none; padding: 9px 6px 9px 8px;
+        }
+        #report-preview .semoto-section .wp-content,
+        #report-preview .reserva-section .wp-content { flex: 0 0 auto; padding: 0; display: block; }
+        #report-preview .wp-single-value {
+            display: inline-block; background: #e8eef6; color: #1c2733; border-radius: 999px;
+            padding: 5px 9px; font-size: clamp(10.5px, 2.7vw, 13px); font-weight: 800; white-space: nowrap;
+        }
+
+        /* Rodapé discreto, também na imagem compartilhada */
+        #report-preview .wp-footer {
+            text-align: center; margin-top: 2px; padding: 4px 0 2px; border-top: none;
+            font-size: 9.5px; color: #677483; font-weight: 500; line-height: 1.3;
+        }
+        #report-preview.capturando-imagem .wp-footer { display: block !important; }
+        #report-preview.capturando-imagem { background: #e9eef3; }
+        #report-preview.capturando-imagem .wp-section { box-shadow: none; }
+
+        /* Campo para digitar militar manualmente (Serviço Interno e Permanências) */
+        .manual-militar-input {
+            width: 100%; box-sizing: border-box; margin-top: 6px;
+            padding: 8px 10px; font-size: 0.78rem; font-weight: 700;
+            text-transform: uppercase; color: var(--text);
+            background: var(--surface); border: 1.5px dashed var(--accent);
+            border-radius: 8px; outline: none;
+        }
+        .manual-militar-input:focus { border-style: solid; background: var(--card); }
+        .manual-militar-input::placeholder { text-transform: none; font-weight: 500; color: #94a3b8; }
+        .manual-militar-wrap {
+            display: flex; align-items: center; gap: 7px; width: 100%;
+            box-sizing: border-box; margin-top: 6px; color: var(--text);
+        }
+        .manual-militar-wrap svg { flex-shrink: 0; }
+        .manual-militar-wrap .manual-militar-input { flex: 1; min-width: 0; margin-top: 0; }
+        .guarda-row { flex-wrap: wrap; }
+        .guarda-row .manual-militar-wrap { flex: 1 1 100%; margin-top: 2px; }
+        .permanente-grid .manual-militar-wrap { grid-column: 2; margin-top: 0; }
+
         .toast {
             position: fixed; bottom: 80px; left: 50%;
             transform: translateX(-50%) translateY(100px);
@@ -2275,9 +2465,181 @@
             min-height: 36px !important;
         }
 
-</style><!-- ========== PWA MANIFEST & META ========== -->
+
+        /* ============================================================
+           TEMA DO RELATÓRIO APLICADO ÀS TELAS DO APP
+           Branco / preto / vermelho, fundo cinza-azulado claro,
+           cards brancos arredondados com sombra suave e títulos
+           azul-marinho com barra de destaque — mesmo padrão visual
+           do relatório gerado.
+           ============================================================ */
+        :root {
+            --bg: #e9eef3;
+            --bg-dark: #111113;
+            --card: #ffffff;
+            --surface: #f3f6fa;
+            --surface-hover: #e8eef6;
+            --primary: #111113;
+            --secondary: #677483;
+            --accent: #c6202b;
+            --accent-light: #be232d;
+            --border: #dbe2eb;
+            --border-light: #e4eaf0;
+            --danger: #be232d;
+            --danger-bg: #fde8e9;
+            --text: #1c2733;
+            --text-light: #677483;
+            --shadow: rgba(15,35,60,0.08);
+            --shadow-lg: rgba(15,35,60,0.14);
+            --navy: #0d2642;
+            --gold: #c9a227;
+        }
+        html, body { background: linear-gradient(180deg, #f2f5f8 0%, #e9eef3 100%); }
+
+        /* Cabeçalho branco / preto / vermelho */
+        .app-header {
+            background: #ffffff; color: #111113;
+            border-bottom: 4px solid #c6202b;
+            box-shadow: 0 3px 10px rgba(15,35,60,0.08);
+        }
+        .app-header h1 { color: #111113; font-weight: 900; }
+        .brasao-header {
+            background: #ffffff; border: 1px solid #e0e2e6;
+            border-radius: 10px; padding: 2px;
+        }
+        .header-actions .btn-icon, .btn-icon {
+            background: #f3f4f6 !important; color: #0d2642 !important;
+            border: 1px solid #dfe3e8 !important; border-radius: 999px !important;
+        }
+        .header-tabs {
+            background: #f3f4f6; border: 1px solid #dfe3e8; border-radius: 999px;
+        }
+        .tab-item { color: #677483; border-radius: 999px; }
+        .tab-item.active {
+            background: #111113; color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17,17,19,0.35);
+        }
+        .tab-item:not(.active):hover { color: #111113; background: #e8eef6; }
+
+        /* Fundo e cards */
+        .editor-panel, .container { background: transparent; }
+        .grupo-card, .section-card, .badge-item, .upload-card,
+        .resumo-card, .tutorial-card, .stat-card {
+            background: #ffffff; border: 1px solid #dbe2eb; border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(15,35,60,0.08);
+        }
+        .section-card { border-left: 1px solid #dbe2eb; }
+        .grupo-header {
+            background: #ffffff; color: #0d2642;
+            border-bottom: 1px solid #e4eaf0;
+            box-shadow: inset 4px 0 0 #c9a227;
+        }
+        .grupo-titulo { color: #0d2642; font-weight: 900; }
+        .grupo-header-left svg { color: #0d2642; }
+        .grupo-contador {
+            background: #e8eef6; color: #0d2642; opacity: 1;
+            border-radius: 999px; font-weight: 800;
+        }
+        .grupo-toggle { color: #0d2642; }
+        .section-header { color: #0d2642; font-weight: 900; }
+        .section-header::before {
+            content: ''; width: 4px; height: 16px; border-radius: 2px;
+            background: #c9a227; flex-shrink: 0;
+        }
+        .section-header svg { color: #0d2642; }
+        #supervisor-card .section-header::before { background: #c6202b; }
+        .page-title h1 { color: #111113; }
+        .page-title h1 svg { color: #c6202b; }
+        .subtitle { color: #c6202b; font-weight: 800; text-transform: uppercase; }
+
+        /* Badges de data/dia/CPU como cápsulas do relatório */
+        .badge-item { border-radius: 12px; }
+        .badge-label { color: #677483; }
+        .badge-value { color: #111113; font-weight: 900; }
+        .badge-item-data {
+            background: #ffffff; border: 1px solid #dbe2eb;
+            box-shadow: 0 3px 10px rgba(15,35,60,0.08); transform: none;
+        }
+        .badge-item-data .badge-label { color: #c6202b; }
+        .badge-item-data .date-display, .date-display {
+            color: #111113; text-shadow: none;
+        }
+        .badge-item-data .data-icon { stroke: #c6202b; opacity: 1; }
+
+        /* Campos */
+        .form-group input, .form-group textarea, .form-group select,
+        .input-group input, .bloco2-select-row, .forum-grid,
+        .permanente-grid select, .guarda-select, .inputs-grid input,
+        .inputs-grid select, .militar-input-container input {
+            background: #f3f6fa; border-color: #dbe2eb; border-radius: 10px;
+            color: #1c2733;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus,
+        .input-group input:focus, .bloco2-select-row:focus-within {
+            border-color: #c6202b; background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(198,32,43,0.12);
+        }
+        .manual-militar-input { border-color: #c6202b; background: #ffffff; }
+
+        /* Botões */
+        .btn-login, .btn-analyze {
+            background: #111113; border-bottom: 4px solid #c6202b; border-radius: 12px;
+        }
+        .btn-action { border-radius: 12px; }
+        .btn-action.img { background: #c6202b; }
+        .btn-action.pdf { background: #ffffff; color: #0d2642; border: 2px solid #0d2642; }
+        .btn-action.share { background: #111113; }
+        .btn-copy { background: #ffffff; border-color: #dbe2eb; border-radius: 12px; color: #0d2642; }
+        .btn-mini { border-radius: 999px; }
+        .btn-mini.add { background: #0d2642; }
+        .btn-mini.remove { background: #fde8e9; color: #be232d; border-color: #f3c2c6; }
+        .btn-guarda-add { border-radius: 999px; }
+        .btn-toggle { border-radius: 999px; }
+        .btn-toggle.sem.active, .forum-grid .btn-toggle.sem.active { background: #be232d; }
+        .upload-card { border: 2px dashed #c9d4e2; }
+        .upload-card:hover, .upload-card.dragover {
+            border-color: #c6202b; background: #ffffff;
+            box-shadow: 0 6px 16px rgba(15,35,60,0.12);
+        }
+        .upload-card .upload-icon { color: #c6202b; }
+
+        /* Login */
+        .login-screen { background: linear-gradient(180deg, #f2f5f8 0%, #e9eef3 100%); }
+        .login-box {
+            border: 1px solid #dbe2eb; border-radius: 16px;
+            border-bottom: 4px solid #c6202b;
+            box-shadow: 0 12px 32px rgba(15,35,60,0.14);
+        }
+        .brasao-login {
+            border-radius: 16px; border: 1px solid #e0e2e6; background: #ffffff;
+        }
+        .login-logo h1 { color: #111113; }
+        .login-logo p { color: #c6202b; font-weight: 800; text-transform: uppercase; }
+        .pmpb-badge { background: #111113; }
+
+        /* Prévia, modal, toast e carregamento */
+        .preview-panel { background: #e9eef3; border-top: 4px solid #c6202b; }
+        .preview-header {
+            background: #ffffff; color: #111113;
+            border-bottom: 1px solid #e4eaf0;
+        }
+        .preview-title { color: #0d2642; font-weight: 900; }
+        .btn-minimize, .btn-share-header {
+            background: #f3f4f6; color: #0d2642;
+            border: 1px solid #dfe3e8; border-radius: 999px; box-shadow: none;
+        }
+        .modal-content {
+            background: #ffffff; border: 1px solid #dbe2eb; border-radius: 16px;
+            border-bottom: 4px solid #c6202b;
+        }
+        .modal-title { color: #0d2642; }
+        .toast { background: #111113; border-radius: 999px; }
+        .loading-overlay { background: rgba(233,238,243,0.96); }
+        .loader .spinner { border-color: #dbe2eb; border-top-color: #c6202b; }
+
+    </style><!-- ========== PWA MANIFEST & META ========== -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Relatório 15º BPM">
@@ -2430,6 +2792,23 @@
                         <span class="badge-label">CPU</span>
                         <span class="badge-value" id="cpuBadge">---</span>
                         <input type="hidden" id="cpu">
+                    </div>
+                </div>
+
+                <!-- SUPERVISOR -->
+                <div class="section-card" id="supervisor-card" style="margin-bottom: 12px;">
+                    <div class="section-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12,3 L14.7,8.6 L21,9.3 L16.4,13.6 L17.8,19.8 L12,16.6 L6.2,19.8 L7.6,13.6 L3,9.3 L9.3,8.6 Z"/></svg>
+                        Supervisor
+                    </div>
+                    <div class="bloco2-select-row">
+                        <select id="supervisor" onchange="atualizarQtdStyle(this); updatePreview()">
+                            <option value="MAJ WHESLEY" selected>MAJ WHESLEY</option>
+                            <option value="CAP RICRATE">CAP RICRATE</option>
+                            <option value="CAP AUGUSTO">CAP AUGUSTO</option>
+                            <option value="CAP DENIZAR">CAP DENIZAR</option>
+                            <option value="X">❌</option>
+                        </select>
                     </div>
                 </div>
 
@@ -2671,6 +3050,7 @@
                                                 <option value="SGT MICHAEL">SGT MICHAEL</option>
                                                 <option value="CB J CISNE">CB J CISNE</option>
                                                 <option value="CB ÉDER">CB ÉDER</option>
+                                                <option value="CB RAFAEL">CB RAFAEL</option>
                                             </select>
                                         </div>
                                     </div>
@@ -2707,6 +3087,7 @@
                                         <option value="SGT JOELSON">SGT JOELSON</option>
                                         <option value="SGT EUFRÁSIO">SGT EUFRÁSIO</option>
                                         <option value="CB MENDES">CB MENDES</option>
+                                        <option value="CB JOSIMAR">CB JOSIMAR</option>
                                         <option value="SGT AMARAL">SGT AMARAL</option>
                                         <option value="SGT DJAEL">SGT DJAEL</option>
                                     </select>
@@ -2736,6 +3117,7 @@
                                         <option value="SGT JOELSON">SGT JOELSON</option>
                                         <option value="SGT EUFRÁSIO">SGT EUFRÁSIO</option>
                                         <option value="CB MENDES">CB MENDES</option>
+                                        <option value="CB JOSIMAR">CB JOSIMAR</option>
                                         <option value="SGT AMARAL">SGT AMARAL</option>
                                         <option value="SGT DJAEL">SGT DJAEL</option>
                                     </select>
@@ -2765,6 +3147,7 @@
                                         <option value="SGT JOELSON">SGT JOELSON</option>
                                         <option value="SGT EUFRÁSIO">SGT EUFRÁSIO</option>
                                         <option value="CB MENDES">CB MENDES</option>
+                                        <option value="CB JOSIMAR">CB JOSIMAR</option>
                                         <option value="SGT AMARAL">SGT AMARAL</option>
                                         <option value="SGT DJAEL">SGT DJAEL</option>
                                     </select>
@@ -2794,6 +3177,7 @@
                                         <option value="SGT JOELSON">SGT JOELSON</option>
                                         <option value="SGT EUFRÁSIO">SGT EUFRÁSIO</option>
                                         <option value="CB MENDES">CB MENDES</option>
+                                        <option value="CB JOSIMAR">CB JOSIMAR</option>
                                         <option value="SGT AMARAL">SGT AMARAL</option>
                                         <option value="SGT DJAEL">SGT DJAEL</option>
                                     </select>
@@ -3339,7 +3723,7 @@
 
                 // Criar overlay de transição
                 var overlay = document.createElement('div');
-                overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0a0a;z-index:9999;opacity:0;transition:opacity 0.3s ease;pointer-events:none;';
+                overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#e9eef3;z-index:9999;opacity:0;transition:opacity 0.3s ease;pointer-events:none;';
                 document.body.appendChild(overlay);
 
                 // Forçar reflow
@@ -3827,6 +4211,67 @@
                 return `${dia}/${mes}/${ano}`;
             }
 
+            // ==========================================
+            // MILITAR MANUAL (digitar) - Serviço Interno e Permanências
+            // ==========================================
+            function setupManualMilitar(select) {
+                if (!select || select.dataset.manualSetup) return;
+                select.dataset.manualSetup = '1';
+                if (!Array.from(select.options).some(o => o.value === '__manual__')) {
+                    const opt = document.createElement('option');
+                    opt.value = '__manual__';
+                    opt.textContent = '✎ Outro (digitar)';
+                    select.appendChild(opt);
+                }
+                const wrap = document.createElement('div');
+                wrap.className = 'manual-militar-wrap';
+                wrap.style.display = 'none';
+                wrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12,20 L21,20"/><path d="M16.5,3.5 L20.5,7.5 L8,20 L4,20 L4,16 Z"/></svg>';
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'manual-militar-input';
+                input.placeholder = 'Digite o militar (ex.: SGT SILVA)';
+                input.setAttribute('autocapitalize', 'characters');
+                input.setAttribute('autocomplete', 'off');
+                wrap.appendChild(input);
+                // Reserva/SEMOTO: campo abaixo da linha do select; demais: logo após o select
+                if (select.parentElement && select.parentElement.classList.contains('bloco2-select-row')) {
+                    select.parentElement.after(wrap);
+                } else {
+                    select.after(wrap);
+                }
+                select._manualInput = input;
+                input.addEventListener('input', function() {
+                    const pos = this.selectionStart;
+                    this.value = this.value.toUpperCase();
+                    try { this.setSelectionRange(pos, pos); } catch (e) {}
+                    updatePreview();
+                });
+                select.addEventListener('change', function() {
+                    const manual = this.value === '__manual__';
+                    wrap.style.display = manual ? 'flex' : 'none';
+                    if (manual) setTimeout(() => input.focus(), 50);
+                });
+            }
+
+            function inicializarManualMilitar() {
+                document.querySelectorAll('#supervisor, #grupo-servico select, #grupo-permanencias select')
+                    .forEach(setupManualMilitar);
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', inicializarManualMilitar);
+            } else {
+                inicializarManualMilitar();
+            }
+
+            function valorMilitar(select) {
+                if (!select) return '';
+                if (select.value === '__manual__') {
+                    return select._manualInput ? select._manualInput.value.trim().toUpperCase() : '';
+                }
+                return select.value;
+            }
+
             function getDados() {
                 const dados = {
                     data: formatDate(),
@@ -3836,18 +4281,19 @@
                     return escapeHtml(el ? el.value : (usuarios[usuarioAtual] ? usuarios[usuarioAtual].nome : ''));
                 })(),
                     cia1: [], cia2: [], cia3: [], tatica: [],
-                    reserva: escapeHtml(document.getElementById('reserva').value),
-                    semoto: escapeHtml(document.getElementById('semoto').value),
+                    supervisor: escapeHtml(valorMilitar(document.getElementById('supervisor'))),
+                    reserva: escapeHtml(valorMilitar(document.getElementById('reserva'))),
+                    semoto: escapeHtml(valorMilitar(document.getElementById('semoto'))),
                     permanentes: [
-                        { local: 'Cadeia Remígio', militar: escapeHtml(document.getElementById('permanente-cadeia').value) },
-                        { local: '2ª Cia', militar: escapeHtml(document.getElementById('permanente-2cia').value) },
-                        { local: '3ª Cia', militar: escapeHtml(document.getElementById('permanente-3cia').value) }
+                        { local: 'Cadeia Remígio', militar: escapeHtml(valorMilitar(document.getElementById('permanente-cadeia')) || 'X') },
+                        { local: '2ª Cia', militar: escapeHtml(valorMilitar(document.getElementById('permanente-2cia')) || 'X') },
+                        { local: '3ª Cia', militar: escapeHtml(valorMilitar(document.getElementById('permanente-3cia')) || 'X') }
                     ],
                     guarda: (function() {
                         const container = document.getElementById('guarda-container');
                         if (!container) return [];
                         return Array.from(container.querySelectorAll('.guarda-select'))
-                            .map(s => escapeHtml(s.value))
+                            .map(s => escapeHtml(valorMilitar(s)))
                             .filter(v => v.trim());
                     })(),
                     foruns: forunsState
@@ -3920,10 +4366,9 @@
                 // HEADER
                 // ==========================================
                 const header = createEl('div', 'wp-header', null, preview);
-                const brasaoContainer = createEl('div', 'wp-brasao-container', null, header);
+                const headerMain = createEl('div', 'wp-header-main', null, header);
+                const brasaoContainer = createEl('div', 'wp-brasao-container', null, headerMain);
                 const brasaoDiv = createEl('div', 'wp-brasao', null, brasaoContainer);
-                brasaoDiv.style.background = 'transparent';
-                brasaoDiv.style.padding = '0';
                 const brasaoImg = document.createElement('img');
                 brasaoImg.style.width = '100%';
                 brasaoImg.style.height = '100%';
@@ -3933,35 +4378,46 @@
                 brasaoImg.src = 'relatorio-15bpm-icon-transparent.png';
                 brasaoDiv.appendChild(brasaoImg);
 
-                createEl('div', 'wp-title', 'POLÍCIA MILITAR DA PARAÍBA', header);
-                createEl('div', 'wp-subtitle', 'RELATÓRIO DE SERVIÇO - 15º BPM', header);
+                const headerText = createEl('div', 'wp-header-text', null, headerMain);
+                createEl('div', 'wp-title', 'POLÍCIA MILITAR DA PARAÍBA', headerText);
+                createEl('div', 'wp-subtitle', 'RELATÓRIO DE SERVIÇO • 15º BPM', headerText);
 
                 // ==========================================
-                // INFO LINE
+                // INFO EM CÁPSULAS (data • dia | oficial)
                 // ==========================================
-                const infoDiv = createEl('div', 'wp-info', null, preview);
+                const infoDiv = createEl('div', 'wp-info', null, headerText);
 
                 const infoData = createEl('div', 'wp-info-item', null, infoDiv);
-                createSvgFromString(icons.calendario, infoData);
-                infoData.appendChild(document.createTextNode(' ' + (d.data || '--/--/----')));
+                createEl('span', 'wp-pill-dot', '', infoData);
+                infoData.appendChild(document.createTextNode((d.data || '--/--/----') + ' • ' + (d.diaSemana || '---')));
 
-                const infoDia = createEl('div', 'wp-info-item', null, infoDiv);
-                createSvgFromString(icons.dia, infoDia);
-                infoDia.appendChild(document.createTextNode(' ' + (d.diaSemana || '---')));
+                const oficiaisDiv = createEl('div', 'wp-oficiais', null, infoDiv);
+                if (d.supervisor && d.supervisor !== 'X' && d.supervisor !== '❌') {
+                    const infoSup = createEl('div', 'wp-info-item supervisor', null, oficiaisDiv);
+                    createEl('span', 'wp-pill-dot', '', infoSup);
+                    infoSup.appendChild(document.createTextNode('SUP: ' + d.supervisor));
+                }
+                const infoCpu = createEl('div', 'wp-info-item cpu', null, oficiaisDiv);
+                createEl('span', 'wp-pill-dot', '', infoCpu);
+                infoCpu.appendChild(document.createTextNode('CPU: ' + (d.cpu || '---')));
 
-                const infoCpu = createEl('div', 'wp-info-item', null, infoDiv);
-                createSvgFromString(icons.usuario, infoCpu);
-                infoCpu.appendChild(document.createTextNode(' ' + (d.cpu || '---')));
+                // Título padronizado de card: barra de destaque + título + TOTAL opcional
+                function criarTituloCard(section, titulo, accentClass, totalTexto) {
+                    const titleDiv = createEl('div', 'wp-section-title', null, section);
+                    createEl('span', 'wp-accent' + (accentClass ? ' ' + accentClass : ''), '', titleDiv);
+                    createEl('span', 'wp-title-text', titulo, titleDiv);
+                    if (totalTexto) createEl('span', 'wp-total', totalTexto, titleDiv);
+                    return titleDiv;
+                }
 
                 // ==========================================
                 // HELPER: Criar card de companhia
                 // ==========================================
-                function criarCardCompanhia(titulo, itens, iconeSvg) {
+                function criarCardCompanhia(titulo, itens, accentClass) {
                     if (!itens || itens.length === 0) return null;
                     const section = createEl('div', 'wp-section', null, null);
-                    const titleDiv = createEl('div', 'wp-section-title', null, section);
-                    createSvgFromString(iconeSvg, titleDiv);
-                    titleDiv.appendChild(document.createTextNode(' ' + titulo));
+                    const total = itens.reduce((soma, i) => soma + (parseInt(i.qtd, 10) || 0), 0);
+                    criarTituloCard(section, titulo, accentClass, 'TOTAL ' + String(total).padStart(2, '0'));
                     const content = createEl('div', 'wp-content', null, section);
                     const list = createEl('div', 'wp-companhia-list', null, content);
 
@@ -3981,10 +4437,10 @@
                 // COMPANHIAS
                 // ==========================================
                 const companhiasCards = [];
-                if (d.cia1.length) companhiasCards.push(criarCardCompanhia('1ª Cia', d.cia1, icons.carro));
-                if (d.cia2.length) companhiasCards.push(criarCardCompanhia('2ª Cia', d.cia2, icons.carro));
-                if (d.cia3.length) companhiasCards.push(criarCardCompanhia('3ª Cia', d.cia3, icons.carro));
-                if (d.tatica.length) companhiasCards.push(criarCardCompanhia('Força Tática', d.tatica, icons.espada));
+                if (d.cia1.length) companhiasCards.push(criarCardCompanhia('1ª CIA', d.cia1, ''));
+                if (d.cia2.length) companhiasCards.push(criarCardCompanhia('2ª CIA', d.cia2, ''));
+                if (d.cia3.length) companhiasCards.push(criarCardCompanhia('3ª CIA', d.cia3, ''));
+                if (d.tatica.length) companhiasCards.push(criarCardCompanhia('FORÇA TÁTICA', d.tatica, 'teal'));
 
                 if (companhiasCards.length) {
                     if (companhiasCards.length >= 2) {
@@ -4008,9 +4464,7 @@
                     // PERMANENTES - coluna esquerda, ocupa 2 linhas
                     if (temPermanentes) {
                         const section = createEl('div', 'wp-section permanentes-section', null, grid);
-                        const title = createEl('div', 'wp-section-title', null, section);
-                        createSvgFromString(icons.predio, title);
-                        title.appendChild(document.createTextNode(' PERMANENTES'));
+                        criarTituloCard(section, 'PERMANENTES', '', null);
                         const content = createEl('div', 'wp-content', null, section);
 
                         d.permanentes.forEach(p => {
@@ -4026,19 +4480,17 @@
                     // SEMOTO - coluna direita, linha 1
                     if (temSemoto) {
                         const section = createEl('div', 'wp-section semoto-section', null, grid);
-                        const title = createEl('div', 'wp-section-title', null, section);
-                        createSvgFromString(icons.carro, title);
-                        title.appendChild(document.createTextNode(' SEMOTO'));
-                        createEl('div', 'wp-content', d.semoto, section);
+                        criarTituloCard(section, 'SEMOTO', 'teal', null);
+                        const semotoContent = createEl('div', 'wp-content', null, section);
+                        createEl('span', 'wp-single-value', d.semoto, semotoContent);
                     }
 
                     // RESERVA - coluna direita, linha 2
                     if (temReserva) {
                         const section = createEl('div', 'wp-section reserva-section', null, grid);
-                        const title = createEl('div', 'wp-section-title', null, section);
-                        createSvgFromString(icons.escudo, title);
-                        title.appendChild(document.createTextNode(' RESERVA'));
-                        createEl('div', 'wp-content', d.reserva, section);
+                        criarTituloCard(section, 'RESERVA', 'teal', null);
+                        const reservaContent = createEl('div', 'wp-content', null, section);
+                        createEl('span', 'wp-single-value', d.reserva, reservaContent);
                     }
                 }
 
@@ -4055,9 +4507,7 @@
 
                     if (temForuns) {
                         const section = createEl('div', 'wp-section', null, grid);
-                        const title = createEl('div', 'wp-section-title', null, section);
-                        createSvgFromString(icons.balanca, title);
-                        title.appendChild(document.createTextNode(' FÓRUNS'));
+                        criarTituloCard(section, 'FÓRUNS', 'red', null);
                         const content = createEl('div', 'wp-content', null, section);
 
                         forunsCom.forEach(([nome, dados]) => {
@@ -4075,14 +4525,12 @@
 
                     if (temGuarda) {
                         const section = createEl('div', 'wp-section', null, grid);
-                        const title = createEl('div', 'wp-section-title', null, section);
-                        createSvgFromString(icons.escudo, title);
-                        title.appendChild(document.createTextNode(' GUARDA'));
+                        criarTituloCard(section, 'GUARDA', '', 'TOTAL ' + String(d.guarda.length).padStart(2, '0'));
                         const content = createEl('div', 'wp-content', null, section);
                         const list = createEl('div', 'wp-guarda-list', null, content);
 
                         d.guarda.forEach(g => {
-                            createEl('div', 'wp-guarda-item', '• ' + g, list);
+                            createEl('div', 'wp-guarda-item', g, list);
                         });
                     }
                 }
@@ -4090,14 +4538,7 @@
                 // ==========================================
                 // FOOTER
                 // ==========================================
-                const footer = createEl('div', 'wp-footer', null, preview);
-                const strong = createEl('strong', null, 'POLÍCIA MILITAR DA PARAÍBA', footer);
-                footer.appendChild(document.createElement('br'));
-                footer.appendChild(document.createTextNode('15º BPM - Sistema de Relatórios'));
-                footer.appendChild(document.createElement('br'));
-                const spanDoc = createEl('span', null, 'Documento gerado digitalmente', footer);
-                spanDoc.style.fontSize = '6pt';
-                spanDoc.style.color = '#94a3b8';
+                createEl('div', 'wp-footer', '15º BPM • Relatório de serviço' + (d.data ? ' — ' + d.data : ''), preview);
             }
 
 
@@ -4214,11 +4655,11 @@
                     const preview = document.getElementById('report-preview');
 
                     if (typeof html2canvas === 'undefined') {
-                        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+                        await loadScript(['libs/html2canvas.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js']);
                     }
 
                     const canvas = await html2canvas(preview, {
-                        scale: 2, backgroundColor: '#ffffff', useCORS: true,
+                        scale: 3, backgroundColor: '#e9eef3', useCORS: true,
                         allowTaint: true, logging: false
                     });
 
@@ -4228,17 +4669,25 @@
 
                     if (window.AndroidBridge) {
                         window.AndroidBridge.saveImage(base64, filename);
+                        showToast('Imagem salva com sucesso!');
                     } else {
-                        const link = document.createElement('a');
-                        link.download = filename;
-                        link.href = base64;
-                        link.click();
+                        try {
+                            const blobImg = await (await fetch(base64)).blob();
+                            const urlImg = URL.createObjectURL(blobImg);
+                            const link = document.createElement('a');
+                            link.download = filename;
+                            link.href = urlImg;
+                            document.body.appendChild(link);
+                            link.click();
+                            link.remove();
+                            setTimeout(() => URL.revokeObjectURL(urlImg), 60000);
+                        } catch (e) { console.log('Download automático falhou:', e); }
+                        mostrarImagemGerada(base64);
+                        showToast('Imagem pronta! Toque e segure para salvar');
                     }
-
-                    showToast('Imagem salva com sucesso!');
                 } catch (error) {
                     console.error('Erro:', error);
-                    showToast('Erro ao gerar imagem');
+                    showToast('Erro ao gerar imagem: ' + ((error && error.message) ? error.message : ''));
                 } finally {
                     loading.classList.remove('active');
                 }
@@ -4252,14 +4701,14 @@
                     const preview = document.getElementById('report-preview');
 
                     if (typeof html2canvas === 'undefined') {
-                        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+                        await loadScript(['libs/html2canvas.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js']);
                     }
                     if (typeof jspdf === 'undefined') {
-                        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+                        await loadScript(['libs/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js']);
                     }
 
                     const canvas = await html2canvas(preview, {
-                        scale: 2, backgroundColor: '#ffffff', useCORS: true,
+                        scale: 3, backgroundColor: '#e9eef3', useCORS: true,
                         allowTaint: true, logging: false
                     });
 
@@ -4297,7 +4746,7 @@
                     showToast('PDF salvo com sucesso!');
                 } catch (error) {
                     console.error('Erro:', error);
-                    showToast('Erro ao gerar PDF');
+                    showToast('Erro ao gerar PDF: ' + ((error && error.message) ? error.message : ''));
                 } finally {
                     loading.classList.remove('active');
                 }
@@ -4311,7 +4760,7 @@
                 try {
                     // Carregar html2canvas se necessário
                     if (typeof html2canvas === 'undefined') {
-                        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+                        await loadScript(['libs/html2canvas.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js']);
                     }
 
                     // Gerar imagem do preview
@@ -4319,8 +4768,8 @@
                     preview.classList.add('capturando-imagem');
 
                     const canvas = await html2canvas(preview, {
-                        scale: 2,
-                        backgroundColor: '#ffffff',
+                        scale: 3,
+                        backgroundColor: '#e9eef3',
                         useCORS: false,
                         allowTaint: true,
                         logging: false
@@ -4361,6 +4810,10 @@
                                 return;
                             }
                         } catch (shareError) {
+                            if (shareError && shareError.name === 'AbortError') {
+                                loading.classList.remove('active');
+                                return;
+                            }
                             console.log('Web Share API com arquivo falhou:', shareError);
                             // Continuar para o próximo fallback
                         }
@@ -4369,7 +4822,7 @@
                     // ============================================
                     // PRIORIDADE 3: Web Share API com texto/link
                     // ============================================
-                    if (navigator.share) {
+                    if (navigator.share && /^https?:$/.test(window.location.protocol)) {
                         try {
                             console.log('Compartilhando via Web Share API (texto)');
                             await navigator.share({
@@ -4379,6 +4832,10 @@
                             loading.classList.remove('active');
                             return;
                         } catch (shareError) {
+                            if (shareError && shareError.name === 'AbortError') {
+                                loading.classList.remove('active');
+                                return;
+                            }
                             console.log('Web Share API texto falhou:', shareError);
                             // Continuar para o próximo fallback
                         }
@@ -4404,17 +4861,54 @@
                         console.log('Clipboard imagem falhou:', clipboardError);
                     }
 
-                    // Último fallback: copiar texto
-                    console.log('Último fallback: copiar texto');
-                    copiarTexto();
+                    // Último fallback: baixar a imagem e mostrá-la na tela
+                    // (o Chrome pode bloquear o download automático de arquivo local)
+                    console.log('Último fallback: baixar/mostrar imagem');
+                    try {
+                        const blobImg = await (await fetch(base64)).blob();
+                        const urlImg = URL.createObjectURL(blobImg);
+                        const link = document.createElement('a');
+                        link.download = 'relatorio-15bpm.png';
+                        link.href = urlImg;
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+                        setTimeout(() => URL.revokeObjectURL(urlImg), 60000);
+                    } catch (e) { console.log('Download automático falhou:', e); }
+                    mostrarImagemGerada(base64);
+                    showToast('Imagem pronta! Toque e segure para salvar');
 
                 } catch (error) {
                     console.error('Erro ao compartilhar:', error);
-                    showToast('Erro ao compartilhar. Tente copiar o texto.');
-                    copiarTexto();
+                    showToast('Erro ao compartilhar: ' + ((error && error.message) ? error.message : 'tente baixar a imagem'));
                 } finally {
+                    preview.classList.remove('capturando-imagem');
                     loading.classList.remove('active');
                 }
+            }
+
+            function mostrarImagemGerada(base64) {
+                const antiga = document.getElementById('imagemGeradaOverlay');
+                if (antiga) antiga.remove();
+                const overlay = document.createElement('div');
+                overlay.id = 'imagemGeradaOverlay';
+                overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(10,10,10,0.94);overflow:auto;padding:16px;box-sizing:border-box;text-align:center;';
+                const aviso = document.createElement('div');
+                aviso.textContent = 'Toque e segure na imagem para salvar ou compartilhar';
+                aviso.style.cssText = 'color:#fff;font:600 15px Arial,sans-serif;margin:4px 0 12px;';
+                const img = document.createElement('img');
+                img.src = base64;
+                img.alt = 'Relatório de Serviço - 15º BPM';
+                img.style.cssText = 'max-width:100%;height:auto;border-radius:8px;background:#e9eef3;';
+                const fechar = document.createElement('button');
+                fechar.textContent = 'Fechar';
+                fechar.style.cssText = 'display:block;margin:14px auto 4px;padding:12px 28px;border:0;border-radius:999px;background:#c6202b;color:#fff;font:700 15px Arial,sans-serif;';
+                fechar.onclick = () => overlay.remove();
+                overlay.appendChild(aviso);
+                overlay.appendChild(img);
+                overlay.appendChild(fechar);
+                document.body.appendChild(overlay);
+                overlay.scrollTop = 0;
             }
 
             function copiarTexto() {
@@ -4423,31 +4917,44 @@
 
                 if (window.AndroidBridge) {
                     window.AndroidBridge.copyToClipboard(texto);
-                } else {
+                    showToast('Texto copiado!');
+                    return;
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(texto).then(() => {
                         showToast('Texto copiado!');
-                    }).catch(() => {
-                        const textarea = document.createElement('textarea');
-                        textarea.value = texto;
-                        textarea.style.position = 'fixed';
-                        textarea.style.opacity = '0';
-                        document.body.appendChild(textarea);
-                        textarea.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(textarea);
-                        showToast('Texto copiado!');
-                    });
+                    }).catch(() => copiarTextoFallback(texto));
+                } else {
+                    copiarTextoFallback(texto);
+                }
+            }
+
+            function copiarTextoFallback(texto) {
+                try {
+                    const area = document.createElement('textarea');
+                    area.value = texto;
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.focus();
+                    area.select();
+                    document.execCommand('copy');
+                    area.remove();
+                    showToast('Texto copiado!');
+                } catch (e) {
+                    showToast('Não foi possível copiar o texto');
                 }
             }
 
             function loadScript(src) {
-                return new Promise((resolve, reject) => {
+                const fontes = Array.isArray(src) ? src : [src];
+                return fontes.reduce((tentativa, fonte) => tentativa.catch(() => new Promise((resolve, reject) => {
                     const script = document.createElement('script');
-                    script.src = src;
+                    script.src = fonte;
                     script.onload = resolve;
-                    script.onerror = reject;
+                    script.onerror = () => reject(new Error('Não foi possível carregar ' + fonte));
                     document.head.appendChild(script);
-                });
+                })), Promise.reject(new Error('início')));
             }
 
             /**
@@ -4731,6 +5238,7 @@
                                         <option value="SGT JOELSON">SGT JOELSON</option>
                                         <option value="SGT EUFRÁSIO">SGT EUFRÁSIO</option>
                                         <option value="CB MENDES">CB MENDES</option>
+                                        <option value="CB JOSIMAR">CB JOSIMAR</option>
                                         <option value="SGT AMARAL">SGT AMARAL</option>
                                         <option value="SGT DJAEL">SGT DJAEL</option>
                                     </select>
@@ -4738,6 +5246,7 @@
                                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5,7 L19,7 M9,7 L9,5 L15,5 L15,7 M6,7 L7,20 L17,20 L18,7"/><path d="M10,11 L10,16 M14,11 L14,16" stroke-width="1.3"/></svg>
                                     </button>`;
                 container.appendChild(row);
+                setupManualMilitar(row.querySelector('.guarda-select'));
                 updatePreview();
             }
 

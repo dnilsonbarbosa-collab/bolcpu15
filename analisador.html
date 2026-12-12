@@ -10,7 +10,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffffff" />
     <title>15º BPM - Analisador de Ocorrências</title>
     <base target="_blank" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1987,13 +1987,185 @@
         height: 10px;
         flex-shrink: 0;
       }
-</style>
+
+        /* ============================================================
+           TEMA DO RELATÓRIO APLICADO ÀS TELAS DO APP
+           Branco / preto / vermelho, fundo cinza-azulado claro,
+           cards brancos arredondados com sombra suave e títulos
+           azul-marinho com barra de destaque — mesmo padrão visual
+           do relatório gerado.
+           ============================================================ */
+        :root {
+            --bg: #e9eef3;
+            --bg-dark: #111113;
+            --card: #ffffff;
+            --surface: #f3f6fa;
+            --surface-hover: #e8eef6;
+            --primary: #111113;
+            --secondary: #677483;
+            --accent: #c6202b;
+            --accent-light: #be232d;
+            --border: #dbe2eb;
+            --border-light: #e4eaf0;
+            --danger: #be232d;
+            --danger-bg: #fde8e9;
+            --text: #1c2733;
+            --text-light: #677483;
+            --shadow: rgba(15,35,60,0.08);
+            --shadow-lg: rgba(15,35,60,0.14);
+            --navy: #0d2642;
+            --gold: #c9a227;
+        }
+        html, body { background: linear-gradient(180deg, #f2f5f8 0%, #e9eef3 100%); }
+
+        /* Cabeçalho branco / preto / vermelho */
+        .app-header {
+            background: #ffffff; color: #111113;
+            border-bottom: 4px solid #c6202b;
+            box-shadow: 0 3px 10px rgba(15,35,60,0.08);
+        }
+        .app-header h1 { color: #111113; font-weight: 900; }
+        .brasao-header {
+            background: #ffffff; border: 1px solid #e0e2e6;
+            border-radius: 10px; padding: 2px;
+        }
+        .header-actions .btn-icon, .btn-icon {
+            background: #f3f4f6 !important; color: #0d2642 !important;
+            border: 1px solid #dfe3e8 !important; border-radius: 999px !important;
+        }
+        .header-tabs {
+            background: #f3f4f6; border: 1px solid #dfe3e8; border-radius: 999px;
+        }
+        .tab-item { color: #677483; border-radius: 999px; }
+        .tab-item.active {
+            background: #111113; color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17,17,19,0.35);
+        }
+        .tab-item:not(.active):hover { color: #111113; background: #e8eef6; }
+
+        /* Fundo e cards */
+        .editor-panel, .container { background: transparent; }
+        .grupo-card, .section-card, .badge-item, .upload-card,
+        .resumo-card, .tutorial-card, .stat-card {
+            background: #ffffff; border: 1px solid #dbe2eb; border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(15,35,60,0.08);
+        }
+        .section-card { border-left: 1px solid #dbe2eb; }
+        .grupo-header {
+            background: #ffffff; color: #0d2642;
+            border-bottom: 1px solid #e4eaf0;
+            box-shadow: inset 4px 0 0 #c9a227;
+        }
+        .grupo-titulo { color: #0d2642; font-weight: 900; }
+        .grupo-header-left svg { color: #0d2642; }
+        .grupo-contador {
+            background: #e8eef6; color: #0d2642; opacity: 1;
+            border-radius: 999px; font-weight: 800;
+        }
+        .grupo-toggle { color: #0d2642; }
+        .section-header { color: #0d2642; font-weight: 900; }
+        .section-header::before {
+            content: ''; width: 4px; height: 16px; border-radius: 2px;
+            background: #c9a227; flex-shrink: 0;
+        }
+        .section-header svg { color: #0d2642; }
+        #supervisor-card .section-header::before { background: #c6202b; }
+        .page-title h1 { color: #111113; }
+        .page-title h1 svg { color: #c6202b; }
+        .subtitle { color: #c6202b; font-weight: 800; text-transform: uppercase; }
+
+        /* Badges de data/dia/CPU como cápsulas do relatório */
+        .badge-item { border-radius: 12px; }
+        .badge-label { color: #677483; }
+        .badge-value { color: #111113; font-weight: 900; }
+        .badge-item-data {
+            background: #ffffff; border: 1px solid #dbe2eb;
+            box-shadow: 0 3px 10px rgba(15,35,60,0.08); transform: none;
+        }
+        .badge-item-data .badge-label { color: #c6202b; }
+        .badge-item-data .date-display, .date-display {
+            color: #111113; text-shadow: none;
+        }
+        .badge-item-data .data-icon { stroke: #c6202b; opacity: 1; }
+
+        /* Campos */
+        .form-group input, .form-group textarea, .form-group select,
+        .input-group input, .bloco2-select-row, .forum-grid,
+        .permanente-grid select, .guarda-select, .inputs-grid input,
+        .inputs-grid select, .militar-input-container input {
+            background: #f3f6fa; border-color: #dbe2eb; border-radius: 10px;
+            color: #1c2733;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus,
+        .input-group input:focus, .bloco2-select-row:focus-within {
+            border-color: #c6202b; background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(198,32,43,0.12);
+        }
+        .manual-militar-input { border-color: #c6202b; background: #ffffff; }
+
+        /* Botões */
+        .btn-login, .btn-analyze {
+            background: #111113; border-bottom: 4px solid #c6202b; border-radius: 12px;
+        }
+        .btn-action { border-radius: 12px; }
+        .btn-action.img { background: #c6202b; }
+        .btn-action.pdf { background: #ffffff; color: #0d2642; border: 2px solid #0d2642; }
+        .btn-action.share { background: #111113; }
+        .btn-copy { background: #ffffff; border-color: #dbe2eb; border-radius: 12px; color: #0d2642; }
+        .btn-mini { border-radius: 999px; }
+        .btn-mini.add { background: #0d2642; }
+        .btn-mini.remove { background: #fde8e9; color: #be232d; border-color: #f3c2c6; }
+        .btn-guarda-add { border-radius: 999px; }
+        .btn-toggle { border-radius: 999px; }
+        .btn-toggle.sem.active, .forum-grid .btn-toggle.sem.active { background: #be232d; }
+        .upload-card { border: 2px dashed #c9d4e2; }
+        .upload-card:hover, .upload-card.dragover {
+            border-color: #c6202b; background: #ffffff;
+            box-shadow: 0 6px 16px rgba(15,35,60,0.12);
+        }
+        .upload-card .upload-icon { color: #c6202b; }
+
+        /* Login */
+        .login-screen { background: linear-gradient(180deg, #f2f5f8 0%, #e9eef3 100%); }
+        .login-box {
+            border: 1px solid #dbe2eb; border-radius: 16px;
+            border-bottom: 4px solid #c6202b;
+            box-shadow: 0 12px 32px rgba(15,35,60,0.14);
+        }
+        .brasao-login {
+            border-radius: 16px; border: 1px solid #e0e2e6; background: #ffffff;
+        }
+        .login-logo h1 { color: #111113; }
+        .login-logo p { color: #c6202b; font-weight: 800; text-transform: uppercase; }
+        .pmpb-badge { background: #111113; }
+
+        /* Prévia, modal, toast e carregamento */
+        .preview-panel { background: #e9eef3; border-top: 4px solid #c6202b; }
+        .preview-header {
+            background: #ffffff; color: #111113;
+            border-bottom: 1px solid #e4eaf0;
+        }
+        .preview-title { color: #0d2642; font-weight: 900; }
+        .btn-minimize, .btn-share-header {
+            background: #f3f4f6; color: #0d2642;
+            border: 1px solid #dfe3e8; border-radius: 999px; box-shadow: none;
+        }
+        .modal-content {
+            background: #ffffff; border: 1px solid #dbe2eb; border-radius: 16px;
+            border-bottom: 4px solid #c6202b;
+        }
+        .modal-title { color: #0d2642; }
+        .toast { background: #111113; border-radius: 999px; }
+        .loading-overlay { background: rgba(233,238,243,0.96); }
+        .loader .spinner { border-color: #dbe2eb; border-top-color: #c6202b; }
+
+    </style>
     <base target="_blank" />
   <base target="_blank">
 <script src="crypto-storage-combined.js"></script>
 
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Relatório 15º BPM">
@@ -2269,7 +2441,7 @@
 
         // Criar overlay de transição
         var overlay = document.createElement('div');
-        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0a0a;z-index:9999;opacity:0;transition:opacity 0.3s ease;pointer-events:none;';
+        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#e9eef3;z-index:9999;opacity:0;transition:opacity 0.3s ease;pointer-events:none;';
         document.body.appendChild(overlay);
 
         // Forçar reflow

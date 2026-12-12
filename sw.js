@@ -5,11 +5,13 @@
 
 // VERSÃO DO CACHE - MUDAR A CADA ATUALIZAÇÃO IMPORTANTE
 // Isso força o service worker a criar um novo cache e descartar o antigo
-const CACHE_NAME = 'relatorio-15bpm-v2';
+const CACHE_NAME = 'relatorio-15bpm-v11';
 const STATIC_ASSETS = [
   '/',
   'index.html',
-  'relatorio.html',
+  'crypto-storage-combined.js',
+  'libs/html2canvas.min.js',
+  'libs/jspdf.umd.min.js',
   'analisador.html',
   'manifest.json',
   // Ícones
@@ -22,7 +24,7 @@ const STATIC_ASSETS = [
   'icons/icon-384x384.png',
   'icons/icon-512x512.png',
   // Imagens do app
-  'img/relatorio-15bpm-icon-transparent.png',
+  'relatorio-15bpm-icon-transparent.png',
   // Bibliotecas externas (fallback)
   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
@@ -32,7 +34,7 @@ const STATIC_ASSETS = [
 // INSTALAÇÃO - Pré-cache dos assets
 // ==========================================
 self.addEventListener('install', (event) => {
-  console.log('[SW] Instalando versão v2...');
+  console.log('[SW] Instalando versão v11...');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
@@ -104,7 +106,9 @@ self.addEventListener('fetch', (event) => {
 function isStaticAsset(url) {
   const staticPaths = [
     'index.html',
-    'relatorio.html',
+    'crypto-storage-combined.js',
+  'libs/html2canvas.min.js',
+  'libs/jspdf.umd.min.js',
     'analisador.html',
     'manifest.json',
     'icons/',
