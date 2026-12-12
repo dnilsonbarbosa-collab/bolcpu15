@@ -1423,7 +1423,7 @@
             border-bottom: none;
             text-align: left;
         }
-        #report-preview .wp-header-main { display: flex; align-items: center; gap: 11px; }
+        #report-preview .wp-header-main { display: flex; align-items: flex-start; gap: 8px; }
         #report-preview .wp-brasao-container { flex: 0 0 auto; margin: 0; display: block; }
         #report-preview .wp-brasao {
             width: clamp(46px, 14vw, 64px); height: clamp(46px, 14vw, 64px);
@@ -1440,12 +1440,12 @@
         }
         #report-preview .wp-info {
             display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-            margin: 8px 0 0; font-size: clamp(10.5px, 2.7vw, 12.5px); font-weight: 600; color: #111113;
+            margin: 8px 0 0; font-size: clamp(9px, 2.3vw, 11px); font-weight: 600; color: #111113;
         }
-        #report-preview .wp-oficiais { display: flex; gap: 6px; flex-wrap: nowrap; }
+        #report-preview .wp-oficiais { display: flex; gap: 5px; flex-wrap: wrap; }
         #report-preview .wp-info-item {
-            display: flex; align-items: center; gap: 5px; white-space: nowrap;
-            background: #f3f4f6; border: 1px solid #dfe3e8; border-radius: 999px; padding: 4px 9px 4px 7px;
+            display: flex; align-items: center; gap: 4px; white-space: nowrap;
+            background: #f3f4f6; border: 1px solid #dfe3e8; border-radius: 999px; padding: 3px 7px 3px 6px;
         }
         #report-preview .wp-info-item.cpu { background: #111113; border-color: #111113; color: #ffffff; font-weight: 800; }
         #report-preview .wp-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: #c6202b; flex: 0 0 auto; }
@@ -1572,17 +1572,17 @@
         }
         #report-preview .wp-stat-date {
             background: #c6202b; color: #ffffff;
-            font-size: clamp(11px, 3vw, 13px); font-weight: 900;
-            letter-spacing: 0.4px; padding: 4px 10px; white-space: nowrap;
+            font-size: clamp(10px, 2.7vw, 12px); font-weight: 900;
+            letter-spacing: 0.4px; padding: 3px 8px; white-space: nowrap;
         }
         #report-preview .wp-stat-line {
             display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-            color: #677483; font-size: clamp(8px, 2.2vw, 10px); font-weight: 700;
+            color: #677483; font-size: clamp(7.5px, 2vw, 9px); font-weight: 700;
             letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap;
-            line-height: 1.5; padding: 2px 10px;
+            line-height: 1.5; padding: 1px 8px;
         }
         #report-preview .wp-stat-line strong {
-            color: #0d2642; font-size: clamp(11px, 3vw, 13px); font-weight: 900;
+            color: #0d2642; font-size: clamp(10px, 2.7vw, 12px); font-weight: 900;
         }
         #report-preview .wp-stat-divider {
             border-top: 1px solid #dbe2eb; margin: 0 8px;
