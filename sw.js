@@ -5,7 +5,7 @@
 
 // VERSÃO DO CACHE - MUDAR A CADA ATUALIZAÇÃO IMPORTANTE
 // Isso força o service worker a criar um novo cache e descartar o antigo
-const CACHE_NAME = 'relatorio-15bpm-v19';
+const CACHE_NAME = 'relatorio-15bpm-v20';
 const STATIC_ASSETS = [
   '/',
   'index.html',
@@ -26,6 +26,7 @@ const STATIC_ASSETS = [
   // Imagens do app
   'relatorio-15bpm-icon-transparent.png',
   'brasao-15bpm.png',
+  'brasao-pmpb.png',
   // Bibliotecas externas (fallback)
   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
@@ -35,7 +36,7 @@ const STATIC_ASSETS = [
 // INSTALAÇÃO - Pré-cache dos assets
 // ==========================================
 self.addEventListener('install', (event) => {
-  console.log('[SW] Instalando versão v19...');
+  console.log('[SW] Instalando versão v20...');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {

@@ -1424,18 +1424,23 @@
             text-align: left;
         }
         #report-preview .wp-header-main { display: flex; align-items: flex-start; gap: 8px; }
-        #report-preview .wp-brasao-container { flex: 0 0 auto; margin: 0; display: block; }
+        #report-preview .wp-brasao-container { flex: 0 0 auto; margin: 0; display: block; align-self: flex-start; }
         #report-preview .wp-brasao {
-            width: clamp(46px, 14vw, 64px); height: clamp(46px, 14vw, 64px);
-            background: #ffffff; border: 1px solid #e0e2e6; border-radius: 12px; padding: 4px;
+            width: clamp(42px, 11.5vw, 56px);
+            background: #ffffff; border: 1px solid #e0e2e6; border-radius: 12px; padding: 3px;
+        }
+        #report-preview .wp-brasao img { width: 100%; height: auto; display: block; }
+        #report-preview .wp-title-block {
+            background: #f3f6fa; border: 1px solid #dbe2eb; border-left: 5px solid #c6202b;
+            border-radius: 10px; padding: 7px 10px;
         }
         #report-preview .wp-header-text { flex: 1 1 auto; min-width: 0; }
         #report-preview .wp-title {
-            font-size: clamp(13.5px, 4.25vw, 19px); font-weight: 900; color: #111113;
+            font-size: clamp(11.5px, 3.6vw, 16px); font-weight: 900; color: #111113;
             letter-spacing: 0; line-height: 1.15; white-space: nowrap; text-transform: uppercase;
         }
         #report-preview .wp-subtitle {
-            font-size: clamp(10px, 3.3vw, 14px); font-weight: 800; color: #c6202b;
+            font-size: clamp(9px, 2.8vw, 12.5px); font-weight: 800; color: #c6202b;
             margin-top: 2px; white-space: nowrap; text-transform: uppercase;
         }
         #report-preview .wp-info {
@@ -4423,9 +4428,18 @@
                 const header = createEl('div', 'wp-header', null, preview);
                 const headerMain = createEl('div', 'wp-header-main', null, header);
 
+                const brasaoContainer = createEl('div', 'wp-brasao-container', null, headerMain);
+                const brasaoDiv = createEl('div', 'wp-brasao', null, brasaoContainer);
+                const brasaoImg = document.createElement('img');
+                brasaoImg.src = 'brasao-pmpb.png';
+                brasaoImg.alt = 'Brasão da PMPB';
+                brasaoImg.onerror = function() { brasaoContainer.style.display = 'none'; };
+                brasaoDiv.appendChild(brasaoImg);
+
                 const headerText = createEl('div', 'wp-header-text', null, headerMain);
-                createEl('div', 'wp-title', 'POLÍCIA MILITAR DA PARAÍBA', headerText);
-                createEl('div', 'wp-subtitle', 'RELATÓRIO DE SERVIÇO • 15º BPM', headerText);
+                const titleBlock = createEl('div', 'wp-title-block', null, headerText);
+                createEl('div', 'wp-title', 'POLÍCIA MILITAR DA PARAÍBA', titleBlock);
+                createEl('div', 'wp-subtitle', 'RELATÓRIO DE SERVIÇO • 15º BPM', titleBlock);
 
                 // ==========================================
                 // INFO EM CÁPSULAS (data • dia | oficial)
