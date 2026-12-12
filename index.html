@@ -1431,7 +1431,7 @@
             background: #f3f6fa; border: 1px solid #dbe2eb; border-left: 5px solid #c6202b;
             border-radius: 10px; padding: 6px 8px;
         }
-        #report-preview .wp-header-text { flex: 1 1 auto; min-width: 0; }
+        #report-preview .wp-header-text { flex: 1 1 auto; min-width: 0; align-self: center; }
         #report-preview .wp-title {
             font-size: clamp(10px, 3vw, 13.5px); font-weight: 900; color: #111113;
             letter-spacing: 0; line-height: 1.15; white-space: nowrap; text-transform: uppercase;
@@ -1444,7 +1444,7 @@
             display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
             margin: 8px 0 0; font-size: clamp(9px, 2.3vw, 11px); font-weight: 600; color: #111113;
         }
-        #report-preview .wp-oficiais { display: flex; gap: 5px; flex-wrap: wrap; }
+        #report-preview .wp-oficiais { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; font-size: clamp(9px, 2.3vw, 11px); font-weight: 600; color: #111113; }
         #report-preview .wp-info-item {
             display: flex; align-items: center; gap: 4px; white-space: nowrap;
             background: #f3f4f6; border: 1px solid #dfe3e8; border-radius: 999px; padding: 3px 7px 3px 6px;
@@ -4441,7 +4441,6 @@
                 // ==========================================
                 // INFO EM CÁPSULAS (data • dia | oficial)
                 // ==========================================
-                const infoDiv = createEl('div', 'wp-info', null, headerText);
 
                 // Estatística do serviço (militares e viaturas)
                 const guarnicoesStat = [...d.cia1, ...d.cia2, ...d.cia3, ...d.tatica];
@@ -4469,7 +4468,7 @@
                 createEl('strong', '', String(totalViaturas).padStart(2, '0'), linhaViaturas);
                 linhaViaturas.appendChild(document.createTextNode('Viaturas'));
 
-                const oficiaisDiv = createEl('div', 'wp-oficiais', null, infoDiv);
+                const oficiaisDiv = createEl('div', 'wp-oficiais', null, header);
                 if (d.supervisor && d.supervisor !== 'X' && d.supervisor !== '❌') {
                     const infoSup = createEl('div', 'wp-info-item supervisor', null, oficiaisDiv);
                     createEl('span', 'wp-pill-dot', '', infoSup);
