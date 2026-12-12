@@ -4400,16 +4400,6 @@
                 // ==========================================
                 const header = createEl('div', 'wp-header', null, preview);
                 const headerMain = createEl('div', 'wp-header-main', null, header);
-                const brasaoContainer = createEl('div', 'wp-brasao-container', null, headerMain);
-                const brasaoDiv = createEl('div', 'wp-brasao', null, brasaoContainer);
-                const brasaoImg = document.createElement('img');
-                brasaoImg.style.width = '100%';
-                brasaoImg.style.height = '100%';
-                brasaoImg.style.objectFit = 'contain';
-                brasaoImg.onerror = function() { this.style.display = 'none'; };
-                // Usar o brasão anexo (relatorio-15bpm-icon-transparent.png)
-                brasaoImg.src = 'relatorio-15bpm-icon-transparent.png';
-                brasaoDiv.appendChild(brasaoImg);
 
                 const headerText = createEl('div', 'wp-header-text', null, headerMain);
                 createEl('div', 'wp-title', 'POLÍCIA MILITAR DA PARAÍBA', headerText);
