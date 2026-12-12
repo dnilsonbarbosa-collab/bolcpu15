@@ -1553,19 +1553,19 @@
             padding: 5px 9px; font-size: clamp(10.5px, 2.7vw, 13px); font-weight: 800; white-space: nowrap;
         }
 
-        /* Estatística do serviço */
-        #report-preview .wp-stats { display: flex; gap: 8px; }
-        #report-preview .wp-stat {
-            flex: 1; background: #f3f6fa; border: 1px solid #e4eaf0;
-            border-radius: 10px; padding: 8px 6px; text-align: center;
+        /* Estatística discreta: badges ao lado do badge de data */
+        #report-preview .wp-data-row {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
         }
-        #report-preview .wp-stat-num {
-            font-size: clamp(20px, 5.5vw, 28px); font-weight: 900;
-            color: #0d2642; line-height: 1.1;
+        #report-preview .wp-stat-badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: #f3f6fa; border: 1px solid #dbe2eb; color: #677483;
+            padding: 4px 9px; border-radius: 999px;
+            font-size: clamp(8px, 2.2vw, 10px); font-weight: 700;
+            letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap;
         }
-        #report-preview .wp-stat-label {
-            font-size: clamp(9px, 2.4vw, 11px); font-weight: 800;
-            color: #677483; letter-spacing: 0.6px; text-transform: uppercase;
+        #report-preview .wp-stat-badge strong {
+            color: #0d2642; font-size: clamp(11px, 3vw, 13px); font-weight: 900;
         }
 
         /* Rodapé discreto, também na imagem compartilhada */
@@ -4415,9 +4415,32 @@
                 // ==========================================
                 const infoDiv = createEl('div', 'wp-info', null, headerText);
 
-                const infoData = createEl('div', 'wp-info-item', null, infoDiv);
+                // Estatística do serviço (militares e viaturas)
+                const guarnicoesStat = [...d.cia1, ...d.cia2, ...d.cia3, ...d.tatica];
+                const militaresGuarnicoes = guarnicoesStat.reduce((soma, i) => soma + (parseInt(i.qtd, 10) || 0), 0);
+                const viaturasGuarnicoes = guarnicoesStat.filter(i => (parseInt(i.qtd, 10) || 0) > 0).length;
+                const permanentesAtivos = d.permanentes.filter(p => p.militar && p.militar !== 'X' && p.militar !== '❌').length;
+                const temSemotoStat = d.semoto && d.semoto !== 'X' && d.semoto !== '❌';
+                const temReservaStat = d.reserva && d.reserva !== 'X' && d.reserva !== '❌';
+                const forunsAtivos = Object.values(d.foruns || {}).filter(f => f.status === 'com').length;
+                const temSupervisorStat = d.supervisor && d.supervisor !== 'X' && d.supervisor !== '❌';
+                const totalMilitares = militaresGuarnicoes + permanentesAtivos
+                    + (temSemotoStat ? 1 : 0) + (temReservaStat ? 1 : 0)
+                    + d.guarda.length + forunsAtivos
+                    + (temSupervisorStat ? 1 : 0) + (d.cpu ? 1 : 0);
+                const totalViaturas = viaturasGuarnicoes + (temSemotoStat ? 1 : 0) + (temSupervisorStat ? 1 : 0);
+
+                const dataRow = createEl('div', 'wp-data-row', null, infoDiv);
+                const infoData = createEl('div', 'wp-info-item', null, dataRow);
                 createEl('span', 'wp-pill-dot', '', infoData);
                 infoData.appendChild(document.createTextNode((d.data || '--/--/----') + ' • ' + (d.diaSemana || '---')));
+
+                const badgeMilitares = createEl('div', 'wp-stat-badge', null, dataRow);
+                createEl('strong', '', String(totalMilitares).padStart(2, '0'), badgeMilitares);
+                badgeMilitares.appendChild(document.createTextNode('Militares'));
+                const badgeViaturas = createEl('div', 'wp-stat-badge', null, dataRow);
+                createEl('strong', '', String(totalViaturas).padStart(2, '0'), badgeViaturas);
+                badgeViaturas.appendChild(document.createTextNode('Viaturas'));
 
                 const oficiaisDiv = createEl('div', 'wp-oficiais', null, infoDiv);
                 if (d.supervisor && d.supervisor !== 'X' && d.supervisor !== '❌') {
@@ -4566,34 +4589,6 @@
                 // ==========================================
                 // FOOTER
                 // ==========================================
-                // ==========================================
-                // ESTATÍSTICA DO SERVIÇO (militares e viaturas)
-                // ==========================================
-                const guarnicoes = [...d.cia1, ...d.cia2, ...d.cia3, ...d.tatica];
-                const militaresGuarnicoes = guarnicoes.reduce((soma, i) => soma + (parseInt(i.qtd, 10) || 0), 0);
-                const viaturasGuarnicoes = guarnicoes.filter(i => (parseInt(i.qtd, 10) || 0) > 0).length;
-                const permanentesAtivos = d.permanentes.filter(p => p.militar && p.militar !== 'X' && p.militar !== '❌').length;
-                const temSemotoStat = d.semoto && d.semoto !== 'X' && d.semoto !== '❌';
-                const temReservaStat = d.reserva && d.reserva !== 'X' && d.reserva !== '❌';
-                const forunsAtivos = Object.values(d.foruns || {}).filter(f => f.status === 'com').length;
-                const temSupervisorStat = d.supervisor && d.supervisor !== 'X' && d.supervisor !== '❌';
-                const totalMilitares = militaresGuarnicoes + permanentesAtivos
-                    + (temSemotoStat ? 1 : 0) + (temReservaStat ? 1 : 0)
-                    + d.guarda.length + forunsAtivos
-                    + (temSupervisorStat ? 1 : 0) + (d.cpu ? 1 : 0);
-                const totalViaturas = viaturasGuarnicoes + (temSemotoStat ? 1 : 0);
-
-                const statsSection = createEl('div', 'wp-section', null, preview);
-                criarTituloCard(statsSection, 'ESTATÍSTICA DO SERVIÇO', 'red', null);
-                const statsContent = createEl('div', 'wp-content', null, statsSection);
-                const statsRow = createEl('div', 'wp-stats', null, statsContent);
-                const statMilitares = createEl('div', 'wp-stat', null, statsRow);
-                createEl('div', 'wp-stat-num', String(totalMilitares).padStart(2, '0'), statMilitares);
-                createEl('div', 'wp-stat-label', 'Militares', statMilitares);
-                const statViaturas = createEl('div', 'wp-stat', null, statsRow);
-                createEl('div', 'wp-stat-num', String(totalViaturas).padStart(2, '0'), statViaturas);
-                createEl('div', 'wp-stat-label', 'Viaturas', statViaturas);
-
                 createEl('div', 'wp-footer', '15º BPM • Relatório de serviço' + (d.data ? ' — ' + d.data : ''), preview);
             }
 
