@@ -5,7 +5,7 @@
 
 // VERSÃO DO CACHE - MUDAR A CADA ATUALIZAÇÃO IMPORTANTE
 // Isso força o service worker a criar um novo cache e descartar o antigo
-const CACHE_NAME = 'relatorio-15bpm-v17';
+const CACHE_NAME = 'relatorio-15bpm-v18';
 const STATIC_ASSETS = [
   '/',
   'index.html',
@@ -35,7 +35,7 @@ const STATIC_ASSETS = [
 // INSTALAÇÃO - Pré-cache dos assets
 // ==========================================
 self.addEventListener('install', (event) => {
-  console.log('[SW] Instalando versão v17...');
+  console.log('[SW] Instalando versão v18...');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {

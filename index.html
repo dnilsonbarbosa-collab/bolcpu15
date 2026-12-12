@@ -1563,24 +1563,29 @@
         }
         #report-preview .wp-watermark img { width: 100%; height: auto; display: block; }
 
-        /* Estatística discreta: badge único alinhado à direita do cabeçalho */
+        /* Badge triplo (data / militares / viaturas) à direita, alinhado ao topo */
         #report-preview .wp-stat-badge {
-            margin-left: auto; align-self: center; flex-shrink: 0;
-            display: flex; flex-direction: column; align-items: center;
+            margin-left: auto; align-self: flex-start; flex-shrink: 0;
+            display: flex; flex-direction: column; align-items: stretch;
             background: #f3f6fa; border: 1px solid #dbe2eb; border-radius: 10px;
-            padding: 5px 10px; text-align: center;
+            overflow: hidden; text-align: center;
+        }
+        #report-preview .wp-stat-date {
+            background: #c6202b; color: #ffffff;
+            font-size: clamp(11px, 3vw, 13px); font-weight: 900;
+            letter-spacing: 0.4px; padding: 4px 10px; white-space: nowrap;
         }
         #report-preview .wp-stat-line {
-            display: inline-flex; align-items: center; gap: 4px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
             color: #677483; font-size: clamp(8px, 2.2vw, 10px); font-weight: 700;
             letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap;
-            line-height: 1.5;
+            line-height: 1.5; padding: 2px 10px;
         }
         #report-preview .wp-stat-line strong {
             color: #0d2642; font-size: clamp(11px, 3vw, 13px); font-weight: 900;
         }
         #report-preview .wp-stat-divider {
-            width: 100%; border-top: 1px solid #dbe2eb; margin: 2px 0;
+            border-top: 1px solid #dbe2eb; margin: 0 8px;
         }
 
         /* Rodapé discreto, também na imagem compartilhada */
@@ -4442,12 +4447,9 @@
                     + (temSupervisorStat ? 1 : 0) + (d.cpu ? 1 : 0);
                 const totalViaturas = viaturasGuarnicoes + (temSemotoStat ? 1 : 0) + (temSupervisorStat ? 1 : 0);
 
-                const dataRow = createEl('div', 'wp-data-row', null, infoDiv);
-                const infoData = createEl('div', 'wp-info-item', null, dataRow);
-                createEl('span', 'wp-pill-dot', '', infoData);
-                infoData.appendChild(document.createTextNode((d.data || '--/--/----') + ' • ' + (d.diaSemana || '---')));
-
                 const badgeStats = createEl('div', 'wp-stat-badge', null, headerMain);
+                createEl('div', 'wp-stat-date', d.data || '--/--/----', badgeStats);
+                createEl('div', 'wp-stat-divider', '', badgeStats);
                 const linhaMilitares = createEl('div', 'wp-stat-line', null, badgeStats);
                 createEl('strong', '', String(totalMilitares).padStart(2, '0'), linhaMilitares);
                 linhaMilitares.appendChild(document.createTextNode('Militares'));
