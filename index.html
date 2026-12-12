@@ -1404,7 +1404,7 @@
             font-family: Arial, Helvetica, sans-serif;
             background: linear-gradient(180deg, #f2f5f8 0%, #e9eef3 100%);
             color: #1c2733;
-            padding: 8px;
+            padding: 6px;
             border-radius: 10px;
             box-sizing: border-box;
             max-width: 480px;
@@ -1418,8 +1418,8 @@
         /* Cabeçalho branco / preto / vermelho */
         #report-preview .wp-header {
             background: linear-gradient(to bottom, #ffffff 0%, #ffffff 93%, #111113 93%, #111113 96%, #c6202b 96%, #c6202b 100%);
-            margin: -8px -8px 8px;
-            padding: 14px 14px 17px;
+            margin: -6px -6px 6px;
+            padding: 10px 12px 13px;
             border-bottom: none;
             text-align: left;
         }
@@ -1446,7 +1446,7 @@
             display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
             margin: 8px 0 0; font-size: clamp(9px, 2.3vw, 11px); font-weight: 600; color: #111113;
         }
-        #report-preview .wp-oficiais { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; font-size: clamp(9px, 2.3vw, 11px); font-weight: 600; color: #111113; }
+        #report-preview .wp-oficiais { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; font-size: clamp(9px, 2.3vw, 11px); font-weight: 600; color: #111113; }
         #report-preview .wp-info-item {
             display: flex; align-items: center; gap: 4px; white-space: nowrap;
             background: #f3f4f6; border: 1px solid #dfe3e8; border-radius: 999px; padding: 3px 7px 3px 6px;
@@ -1458,11 +1458,11 @@
         #report-preview .wp-section {
             background: #ffffff; border: 1px solid #dbe2eb; border-radius: 12px;
             box-shadow: 0 3px 10px rgba(15,35,60,0.08);
-            margin-bottom: 8px; overflow: hidden; display: flex; flex-direction: column;
+            margin-bottom: 6px; overflow: hidden; display: flex; flex-direction: column;
         }
         #report-preview .wp-section-title {
             background: #ffffff; color: #0d2642; display: flex; align-items: center; gap: 6px;
-            height: auto; line-height: 1.2; padding: 9px 8px 7px;
+            height: auto; line-height: 1.15; padding: 6px 8px 5px;
             border-bottom: 1px solid #e4eaf0;
             font-size: clamp(11px, 2.85vw, 13.5px); font-weight: 900; letter-spacing: 0.2px;
             text-transform: uppercase; white-space: nowrap; overflow: hidden;
@@ -1476,7 +1476,7 @@
             font-size: clamp(8px, 2.1vw, 10px); font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; flex: 0 0 auto;
         }
         #report-preview .wp-content {
-            padding: 5px 8px 8px; font-size: clamp(10.5px, 2.7vw, 13px); flex: 1 1 auto;
+            padding: 3px 8px 5px; font-size: clamp(10.5px, 2.7vw, 13px); flex: 1 1 auto;
             display: flex; flex-direction: column;
         }
 
@@ -1490,8 +1490,8 @@
         #report-preview .wp-forum,
         #report-preview .wp-guarda-item {
             display: flex; align-items: center; justify-content: space-between; gap: 6px;
-            padding: 4.5px 0; border-bottom: 1px solid #eef2f6;
-            font-size: clamp(10.5px, 2.7vw, 13px); line-height: 1.25; white-space: nowrap;
+            padding: 2.8px 0; border-bottom: 1px solid #eef2f6;
+            font-size: clamp(10.5px, 2.7vw, 13px); line-height: 1.18; white-space: nowrap;
         }
         #report-preview .wp-companhia-item:last-child,
         #report-preview .wp-permanente-item:last-child,
@@ -1508,7 +1508,7 @@
         #report-preview .wp-status-com,
         #report-preview .wp-status-sem {
             min-width: 28px; text-align: center; justify-content: center;
-            background: #e8eef6; color: #0d2642; border-radius: 999px; padding: 2.5px 6px;
+            background: #e8eef6; color: #0d2642; border-radius: 999px; padding: 1.8px 6px;
             font-size: clamp(9.5px, 2.45vw, 11.5px); font-weight: 900; flex: 0 0 auto; white-space: nowrap;
         }
         #report-preview .wp-local-qtd.sem,
@@ -1529,8 +1529,8 @@
         #report-preview .wp-comp-grid,
         #report-preview .wp-bloco2-grid,
         #report-preview .wp-bloco3-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
-            margin-bottom: 8px; align-items: stretch;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            margin-bottom: 6px; align-items: stretch;
         }
         #report-preview .wp-comp-grid .wp-section,
         #report-preview .wp-bloco2-grid .wp-section,
@@ -1544,17 +1544,17 @@
         /* SEMOTO / RESERVA em uma linha: título + nome em cápsula */
         #report-preview .wp-section.semoto-section,
         #report-preview .wp-section.reserva-section {
-            flex-direction: row; align-items: center; padding-right: 8px; min-height: 46px;
+            flex-direction: row; align-items: center; padding-right: 8px; min-height: 38px;
         }
         #report-preview .semoto-section .wp-section-title,
         #report-preview .reserva-section .wp-section-title {
-            flex: 1 1 auto; border-bottom: none; padding: 9px 6px 9px 8px;
+            flex: 1 1 auto; border-bottom: none; padding: 6px 6px 6px 8px;
         }
         #report-preview .semoto-section .wp-content,
         #report-preview .reserva-section .wp-content { flex: 0 0 auto; padding: 0; display: block; }
         #report-preview .wp-single-value {
             display: inline-block; background: #e8eef6; color: #1c2733; border-radius: 999px;
-            padding: 5px 9px; font-size: clamp(10.5px, 2.7vw, 13px); font-weight: 800; white-space: nowrap;
+            padding: 3.5px 9px; font-size: clamp(10.5px, 2.7vw, 13px); font-weight: 800; white-space: nowrap;
         }
 
         /* Marca d'água: brasão do 15º BPM ao fundo do relatório */
