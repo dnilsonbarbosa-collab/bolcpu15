@@ -1579,7 +1579,7 @@
 
         /* Badge triplo (data / militares / viaturas) à direita, alinhado ao topo */
         #report-preview .wp-stat-badge {
-            margin-left: auto; align-self: flex-start; flex-shrink: 0;
+            margin-left: auto; align-self: center; flex-shrink: 0;
             display: flex; flex-direction: column; align-items: stretch;
             background: #f3f6fa; border: 1px solid #dbe2eb; border-radius: 10px;
             overflow: hidden; text-align: center;
@@ -4469,7 +4469,7 @@
                     + (temSupervisorStat ? 1 : 0) + (d.cpu ? 1 : 0);
                 const totalViaturas = viaturasGuarnicoes + (temSemotoStat ? 1 : 0) + (temSupervisorStat ? 1 : 0);
 
-                const badgeStats = createEl('div', 'wp-stat-badge', null, headerMain);
+                const badgeStats = createEl('div', 'wp-stat-badge', null, titleBlock);
                 createEl('div', 'wp-stat-date', d.data || '--/--/----', badgeStats);
                 createEl('div', 'wp-stat-divider', '', badgeStats);
                 const linhaMilitares = createEl('div', 'wp-stat-line', null, badgeStats);
