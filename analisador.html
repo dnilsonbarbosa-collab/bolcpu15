@@ -2986,274 +2986,73 @@
         return mapa;
       }
 function analyzeOccurrences(text) {
-        const periodoMatch = text.match(
-          /Per[i\u00ed]odo[:\s]*(\d{2}\/\d{2}\/\d{4})[^\n]*?(\d{2}\/\d{2}\/\d{4})/i,
-        );
-        let periodo = "N\u00e3o identificado";
-        if (periodoMatch) {
-          periodo = periodoMatch[1] + " a " + periodoMatch[2];
-        }
-
-                // Mapear naturezas por seção do PDF
-        const mapaNaturezas = mapearNaturezasPorSecao(text);
-
-        const totalMatch = text.match(/\(Total\s*:\s*(\d+)\)/i);
-        const total = totalMatch ? parseInt(totalMatch[1]) : 0;
-
+        // Análise v2: lê as seções de natureza do PDF ("Natureza (Total : N)")
+        // e, dentro de cada seção, cada linha PMxxxxxxxxxx. A cidade vem do
+        // campo Cidade-Bairro da própria linha (última ocorrência da cidade
+        // conhecida no bloco), evitando os erros da análise antiga.
+        const periodoMatch = text.match(/Per[ií]odo[:\s]*(\d{2}\/\d{2}\/\d{4})[^\n]*?(\d{2}\/\d{2}\/\d{4})/i);
+        const periodo = periodoMatch ? periodoMatch[1] + " a " + periodoMatch[2] : "Não identificado";
         const cidadesValidas = [
-          "S\u00e3o Sebasti\u00e3o de Lagoa de Ro\u00e7a",
-          "Algod\u00e3o de Janda\u00edra",
-          "Esperan\u00e7a",
-          "Rem\u00edgio",
-          "Areial",
-          "Puxinan\u00e3",
-          "Montadas",
-          "Pocinhos",
-          "Matinhas",
-          "Alagoa Nova",
-          "Areia",
+          "São Sebastião de Lagoa de Roça", "Algodão de Jandaíra", "Esperança",
+          "Remígio", "Areial", "Puxinanã", "Montadas", "Pocinhos", "Matinhas",
+          "Alagoa Nova", "Areia",
         ];
-
         const statusList = [
-          "Solucionada no local",
-          "Rondas realizadas",
-          "Procedimento em delegacia",
-          "Encaminhado a outros \u00f3rg\u00e3os",
-          "Comunica\u00e7\u00e3o inver\u00eddica",
-          "Solucionada por terceiros",
+          "Solucionada no local", "Rondas realizadas", "Procedimento em delegacia",
+          "Encaminhado a outros órgãos", "Comunicação inverídica",
+          "Solucionada por terceiros", "Cancelamento sem atendimento",
         ];
-
-        const naturezasMap = {
-          "Perturbação do trabalho ou sossego alheios": [
-            "Som veicular",
-            "Som residencial",
-            "Som de estabelecimento",
-            "Outras emissões sonoras",
-          ],
-          "Violência Doméstica": [
-            "Violência doméstica contra o homem",
-            "contra o homem",
-            "contra a mulher",
-          ],
-          "Vias de Fato": [],
-          "Lesão Corporal": ["Lesão Corporal por Agressão"],
-          "Ameaça": ["contra o homem", "contra a mulher"],
-          "Embriaguez ao volante": [],
-          "Averiguação de Atitude Suspeita": ["a veículo"],
-          "Desaparecimento de Pessoa": [],
-          "Porte Ilegal de Arma de Fogo": ["Porte de Arma de Fogo"],
-          "Apoio a Outros Órgãos": [
-            "Poder Judiciário",
-            "Polícia Civil",
-            "Conselho Tutelar",
-          ],
-          "Recuperação de Veículo": [],
-          "Roubo": [
-            "de Veículo",
-            "de Automóvel",
-            "em estabelecimento comercial",
-            "a mão armada",
-            "qualificado",
-          ],
-          "Furto": [
-            "de Veículo",
-            "de Motocicleta",
-            "de residência",
-            "qualificado",
-          ],
-        };
-
-        const pmRegex = /\bPM(\d{10})\b/g;
-        const pmMatches = [];
-        let match;
-        while ((match = pmRegex.exec(text)) !== null) {
-          pmMatches.push({
-            codigo: "PM" + match[1],
-            index: match.index,
-          });
-        }
-
+        // Seções: "Nome da natureza (Total : N)" — a 1ª é o grupo de despacho
+        const secoes = [...text.matchAll(/([^\n()]{4,90}?)\s*\(Total\s*:\s*(\d+)\)/g)]
+          .map(m => ({ nome: m[1].trim(), total: parseInt(m[2]), idx: m.index, fim: m.index + m[0].length }))
+          .filter(sec => !/PM AISP|GRUPO DE DESPACHO/i.test(sec.nome));
+        const totalGrupo = text.match(/\(Total\s*:\s*(\d+)\)/i);
         const ocorrencias = [];
-        let currentNatureza = "";
-        let currentDetalhe = "";
-
-        for (let i = 0; i < pmMatches.length; i++) {
-          const pm = pmMatches[i];
-          const startIndex = pm.index;
-          const endIndex =
-            i + 1 < pmMatches.length ? pmMatches[i + 1].index : text.length;
-          const bloco = text.substring(startIndex, endIndex);
-
-          for (const [natBase, detalhes] of Object.entries(naturezasMap)) {
-            if (bloco.toLowerCase().includes(natBase.toLowerCase())) {
-              currentNatureza = natBase;
-              currentDetalhe = "";
-              for (const det of detalhes) {
-                if (bloco.toLowerCase().includes(det.toLowerCase())) {
-                  currentDetalhe = det;
-                  break;
-                }
-              }
-              break;
+        secoes.forEach((sec, si) => {
+          const trecho = text.slice(sec.fim, si + 1 < secoes.length ? secoes[si + 1].idx : text.length);
+          const linhas = [...trecho.matchAll(/PM\d{8,}/g)];
+          linhas.forEach((lm, li) => {
+            const bloco = trecho.slice(lm.index, li + 1 < linhas.length ? linhas[li + 1].index : trecho.length).replace(/\s+/g, " ");
+            // cidade: última cidade conhecida citada no bloco (Cidade-Bairro)
+            let cidade = "Não identificado";
+            // campo Cidade-Bairro: "Cidade - Centro" / "Cidade - Zona rural"
+            const apelidos = { "Lagoa de Roça": "São Sebastião de Lagoa de Roça", "Alg. de Jandaíra": "Algodão de Jandaíra" };
+            for (const cv of [...cidadesValidas, ...Object.keys(apelidos)]) {
+              const re = new RegExp(cv.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*-\\s*(Centro|Zona rural)", "i");
+              if (re.test(bloco)) { cidade = apelidos[cv] || cv; break; }
             }
-          }
-
-          let cidade = null;
-          for (const cidadeVar of cidadesValidas) {
-            const escaped = cidadeVar.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            const pattern = new RegExp(escaped, "gi");
-            let cidadeMatch;
-            while ((cidadeMatch = pattern.exec(bloco)) !== null) {
-              const contextAround = bloco.substring(
-                Math.max(0, cidadeMatch.index - 30),
-                cidadeMatch.index + cidadeVar.length + 30,
-              );
-              if (
-                contextAround.includes(" - Centro") ||
-                contextAround.includes(" - Zona rural") ||
-                contextAround.includes(" - Zona Rural")
-              ) {
-                cidade = cidadeVar;
-                break;
-              }
-              if (!/\bPB\b|\bBrasil\b/i.test(contextAround)) {
-                cidade = cidadeVar;
-                break;
-              }
+            if (cidade === "Não identificado" && /Lagoa de/.test(bloco) && /Roça\s*-\s*(Centro|Zona rural)/.test(bloco))
+              cidade = "São Sebastião de Lagoa de Roça";
+            if (cidade === "Não identificado") {
+              let melhorPos = -1;
+              cidadesValidas.forEach(cv => {
+                const pos = bloco.lastIndexOf(cv);
+                if (pos > melhorPos) { melhorPos = pos; cidade = cv; }
+              });
             }
-            if (cidade) break;
-          }
-
-          if (!cidade) {
-            for (const cidadeVar of cidadesValidas) {
-              const escaped = cidadeVar.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-              if (new RegExp(escaped, "i").test(bloco)) {
-                cidade = cidadeVar;
-                break;
-              }
-            }
-          }
-
-          let status = "N\u00e3o identificado";
-          for (const s of statusList) {
-            if (bloco.toLowerCase().includes(s.toLowerCase())) {
-              status = s;
-              break;
-            }
-          }
-          if (status === "N\u00e3o identificado") {
-            const blocoLower = bloco.toLowerCase();
-            if (
-              blocoLower.includes("procedimento") ||
-              blocoLower.includes("delegacia")
-            ) {
-              status = "Procedimento em delegacia";
-            }
-          }
-
-          let natureza = mapaNaturezas[pm.codigo] || "";
-          let naturezaDetalhe = "";
-
-          if (!natureza) {
-            natureza = currentNatureza;
-            naturezaDetalhe = currentDetalhe;
-
-            if (!natureza) {
-              const blocoAnterior = text.substring(
-                Math.max(0, startIndex - 2000),
-                startIndex,
-              );
-              for (const [natBase, detalhes] of Object.entries(naturezasMap)) {
-                if (blocoAnterior.toLowerCase().includes(natBase.toLowerCase())) {
-                  natureza = natBase;
-                  for (const det of detalhes) {
-                    if (blocoAnterior.toLowerCase().includes(det.toLowerCase())) {
-                      naturezaDetalhe = det;
-                      break;
-                    }
-                  }
-                  break;
-                }
-              }
-            }
-          }
-
-          let naturezaCompleta = natureza;
-          if (naturezaDetalhe) naturezaCompleta += " - " + naturezaDetalhe;
-          if (!naturezaCompleta)
-            naturezaCompleta = "Natureza não identificada";
-
-          let local = "";
-          const localPatterns = [
-            /(Rua\s+[A-Z][^,]+(?:,\s*\d+)?[^,]*)/i,
-            /(Avenida\s+[A-Z][^,]+(?:,\s*\d+)?[^,]*)/i,
-            /(S[i\u00ed]tio\s+[A-Z][^,]+)/i,
-            /(Pra\u00e7a\s+[A-Z][^,]+)/i,
-            /(Balne\u00e1rio\s+[A-Z][^,]+)/i,
-          ];
-          for (const pattern of localPatterns) {
-            const match = bloco.match(pattern);
-            if (match) {
-              local = match[1].trim();
-              break;
-            }
-          }
-
-          let data = "";
-          const dataMatch = bloco.match(
-            /(\d{2}\/\d{2}\/\d{4})\s*(\d{2}:\d{2}:\d{2})/,
-          );
-          if (dataMatch) data = dataMatch[1] + " " + dataMatch[2];
-
-          local = local
-            .replace(/,\s*PB\b/gi, "")
-            .replace(/,\s*Brasil\b/gi, "")
-            .replace(/\bBrasil\b/gi, "")
-            .replace(/,\s*$/g, "")
-            .trim()
-            .replace(/\s+/g, " ");
-
-          ocorrencias.push({
-            codigo: pm.codigo,
-            cidade: cidade || "N\u00e3o identificado",
-            status,
-            natureza: naturezaCompleta,
-            local: local || "Local n\u00e3o identificado",
-            data,
+            const status = statusList.find(st => bloco.includes(st)) || "Não identificado";
+            const dataMatch = bloco.match(/(\d{2}\/\d{2}\/\d{4})\s*(\d{2}:\d{2})/);
+            ocorrencias.push({
+              codigo: lm[0], cidade, status,
+              natureza: sec.nome,
+              local: "",
+              data: dataMatch ? dataMatch[1] + " " + dataMatch[2] : "",
+            });
           });
-        }
-
-        const porCidade = {};
-        cidadesValidas.forEach((c) => (porCidade[c] = 0));
-        ocorrencias.forEach((o) => {
-          if (cidadesValidas.includes(o.cidade)) {
-            porCidade[o.cidade]++;
-          }
         });
+        const porCidade = {};
+        ocorrencias.forEach(o => { if (o.cidade !== "Não identificado") porCidade[o.cidade] = (porCidade[o.cidade] || 0) + 1; });
         const cidadesOrdenadas = Object.entries(porCidade)
-          .filter(([_, qtd]) => qtd > 0)
           .sort((a, b) => b[1] - a[1])
           .map(([cidade, qtd]) => ({ cidade, qtd }));
-
-        const conducoes = ocorrencias.filter(
-          (o) => o.status === "Procedimento em delegacia",
-        );
-        const outras = ocorrencias.filter(
-          (o) => o.status !== "Procedimento em delegacia",
-        );
+        const conducoes = ocorrencias.filter(o => o.status === "Procedimento em delegacia");
+        const outras = ocorrencias.filter(o => o.status !== "Procedimento em delegacia");
         const outrasPorStatus = {};
-        outras.forEach((o) => {
-          outrasPorStatus[o.status] = (outrasPorStatus[o.status] || 0) + 1;
-        });
-
+        outras.forEach(o => { outrasPorStatus[o.status] = (outrasPorStatus[o.status] || 0) + 1; });
         return {
           periodo,
-          total,
-          cidadesOrdenadas,
-          conducoes,
-          outras,
-          outrasPorStatus,
-          ocorrencias,
+          total: totalGrupo ? parseInt(totalGrupo[1]) : ocorrencias.length,
+          cidadesOrdenadas, conducoes, outras, outrasPorStatus, ocorrencias,
         };
       }
 
@@ -3737,35 +3536,127 @@ function analyzeOccurrences(text) {
         if (modal) modal.classList.remove('active');
       }
 
+
+      /* Cards de divulgação WhatsApp: cidade, natureza e destaques,
+         no tema do app (branco/preto/vermelho, brasão à esquerda). */
+      function agruparNaturezas(ocorrencias) {
+        const grupos = {};
+        ocorrencias.forEach(o => {
+          const n = (o.natureza || "Outras").toLowerCase();
+          let g = "Outras";
+          if (n.includes("perturbação") || n.includes("perturbacao") || n.includes("som")) g = "Perturbação do sossego (som)";
+          else if (n.includes("atitude suspeita")) g = "Atitude suspeita";
+          else if (n.includes("ameaça") || n.includes("ameaca")) g = "Ameaça";
+          else if (n.includes("homicídio") || n.includes("homicidio")) g = "Homicídio doloso";
+          else if (n.includes("violência") || n.includes("violencia")) g = "Violência doméstica";
+          else if (n.includes("furto")) g = "Furto";
+          else if (n.includes("roubo")) g = "Roubo";
+          else if (n.includes("trânsito") || n.includes("transito") || n.includes("acidente")) g = "Trânsito";
+          grupos[g] = (grupos[g] || 0) + 1;
+        });
+        return Object.entries(grupos).map(([nome, qtd]) => ({ nome, qtd })).sort((a, b) => b.qtd - a.qtd);
+      }
+
+      async function gerarCardsEstatistica(data) {
+        const W = 1080;
+        const brasao = await new Promise(res => {
+          const img = new Image();
+          img.onload = () => res(img); img.onerror = () => res(null);
+          img.src = "brasao-15bpm.png";
+        });
+        function base(h, titulo, sub) {
+          const cv = document.createElement("canvas"); cv.width = W; cv.height = h;
+          const c = cv.getContext("2d");
+          c.fillStyle = "#e9eef3"; c.fillRect(0, 0, W, h);
+          c.fillStyle = "#f2f3f5";
+          c.beginPath(); c.roundRect(36, 36, W - 72, 154, 28); c.fill();
+          c.fillStyle = "#c6202b";
+          c.beginPath(); c.roundRect(36, 36, 16, 154, 8); c.fill();
+          if (brasao) {
+            const esc = Math.min(130 / brasao.width, 140 / brasao.height);
+            const bw = brasao.width * esc, bh = brasao.height * esc;
+            c.drawImage(brasao, 64 + (130 - bw) / 2, 52 + (140 - bh) / 2 - 8, bw, bh);
+          }
+          c.fillStyle = "#111113"; c.font = "bold 44px sans-serif";
+          c.fillText(titulo, 220, 108);
+          c.fillStyle = "#c6202b"; c.font = "30px sans-serif";
+          c.fillText(sub, 220, 158);
+          return [cv, c];
+        }
+        function linha(c, y, nome, n, max, cor) {
+          c.fillStyle = "#111113"; c.font = "bold 36px sans-serif";
+          c.fillText(nome, 76, y + 36);
+          c.fillStyle = "#e8eef6";
+          c.beginPath(); c.roundRect(W - 220, y - 4, 144, 56, 26); c.fill();
+          c.fillStyle = cor; c.textAlign = "center";
+          c.fillText(String(n), W - 148, y + 36); c.textAlign = "left";
+          c.fillStyle = cor;
+          c.beginPath(); c.roundRect(76, y + 62, Math.max(24, (W - 320) * n / max), 16, 8); c.fill();
+          return y + 108;
+        }
+        const sub = `15º BPM • ${data.periodo || ""} • ${data.ocorrencias.length} ocorrências`;
+        const cards = [];
+        // Cidade
+        {
+          const itens = data.cidadesOrdenadas;
+          const [cv, c] = base(300 + itens.length * 108, "OCORRÊNCIAS POR CIDADE", sub);
+          let y = 250;
+          itens.forEach(it => { y = linha(c, y, it.cidade === "São Sebastião de Lagoa de Roça" ? "Lagoa de Roça" : it.cidade, it.qtd, itens[0].qtd, "#0d2642"); });
+          cards.push([cv, "15bpm_ocorrencias_cidade.png"]);
+        }
+        // Natureza
+        {
+          const itens = agruparNaturezas(data.ocorrencias);
+          const cores = ["#c6202b", "#0d2642", "#ef6c00", "#7f1d1d", "#2e7d32"];
+          const [cv, c] = base(300 + itens.length * 108 + 170, "OCORRÊNCIAS POR NATUREZA", sub);
+          let y = 250;
+          itens.forEach((it, i) => { y = linha(c, y, it.nome, it.qtd, itens[0].qtd, cores[i % cores.length]); });
+          const pct = Math.round(itens[0].qtd / data.ocorrencias.length * 100);
+          c.fillStyle = "#ffebee";
+          c.beginPath(); c.roundRect(36, y + 10, W - 72, 140, 24); c.fill();
+          c.fillStyle = "#c6202b"; c.font = "bold 36px sans-serif";
+          c.fillText(`⚠ ${itens[0].nome} = ${pct}% dos chamados`, 76, y + 70);
+          cards.push([cv, "15bpm_ocorrencias_natureza.png"]);
+        }
+        // Destaques
+        {
+          const dest = identificarDestaques(data.ocorrencias);
+          const lista = (dest.categoriasOrdenadas || []).flatMap(([cat, itens]) => itens.map(it => ({ ...it, titulo: cat }))).slice(0, 4);
+          const [cv, c] = base(280 + Math.max(lista.length, 1) * 196, "DESTAQUES DO PERÍODO", sub);
+          let y = 240;
+          if (!lista.length) {
+            c.fillStyle = "#5f6368"; c.font = "32px sans-serif";
+            c.fillText("Sem destaques graves no período.", 76, y + 40);
+          }
+          lista.forEach(dItem => {
+            c.fillStyle = "#ffffff";
+            c.beginPath(); c.roundRect(36, y, W - 72, 170, 24); c.fill();
+            c.fillStyle = "#c6202b";
+            c.beginPath(); c.roundRect(36, y, 16, 170, 8); c.fill();
+            c.fillStyle = "#111113"; c.font = "bold 34px sans-serif";
+            c.fillText(String(dItem.titulo || dItem.natureza || "Ocorrência").toUpperCase().slice(0, 42), 80, y + 58);
+            c.fillStyle = "#5f6368"; c.font = "30px sans-serif";
+            c.fillText(`${dItem.cidade || ""} ${dItem.dataHora || dItem.hora || ""}`.trim().slice(0, 48), 80, y + 112);
+            y += 196;
+          });
+          cards.push([cv, "15bpm_ocorrencias_destaques.png"]);
+        }
+        const out = [];
+        for (const [cv, nome] of cards) {
+          const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+          if (blob) out.push({ blob, nome });
+        }
+        return out;
+      }
+
       async function gerarCarrosselImagens(data) {
         dadosCompartilhamento = data;
         imagensGeradas = [];
         mostrarShareModal();
         try {
-          atualizarProgresso(10, 'Gerando capa do relatório...');
-          await new Promise(r => setTimeout(r, 100));
-          preencherTemplateCapa(data);
-          const img1 = await gerarImagemTemplate('templateCapa', '15bpm_relatorio_capa.png');
-          if (img1) imagensGeradas.push(img1);
-
-          atualizarProgresso(35, 'Gerando destaques...');
-          await new Promise(r => setTimeout(r, 100));
-          preencherTemplateDestaques(data);
-          const img2 = await gerarImagemTemplate('templateDestaques', '15bpm_relatorio_destaques.png');
-          if (img2) imagensGeradas.push(img2);
-
-          atualizarProgresso(60, 'Gerando ranking por cidade...');
-          await new Promise(r => setTimeout(r, 100));
-          preencherTemplateCidades(data);
-          const img3 = await gerarImagemTemplate('templateCidades', '15bpm_relatorio_cidades.png');
-          if (img3) imagensGeradas.push(img3);
-
-          atualizarProgresso(85, 'Gerando fechamento operacional...');
-          await new Promise(r => setTimeout(r, 100));
-          preencherTemplateResolucoes(data);
-          const img4 = await gerarImagemTemplate('templateResolucoes', '15bpm_relatorio_resolucoes.png');
-          if (img4) imagensGeradas.push(img4);
-
+          atualizarProgresso(20, 'Gerando cards de estatística...');
+          const cardsEst = await gerarCardsEstatistica(data);
+          cardsEst.forEach(img => imagensGeradas.push(img));
           atualizarProgresso(100, imagensGeradas.length + ' imagens geradas!');
           const actions = document.getElementById('shareModalActions');
           if (actions) actions.style.display = 'flex';

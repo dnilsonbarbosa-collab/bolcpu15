@@ -5,7 +5,7 @@
 
 // VERSÃO DO CACHE - MUDAR A CADA ATUALIZAÇÃO IMPORTANTE
 // Isso força o service worker a criar um novo cache e descartar o antigo
-const CACHE_NAME = 'relatorio-15bpm-v27';
+const CACHE_NAME = 'relatorio-15bpm-v29';
 const STATIC_ASSETS = [
   '/',
   'index.html',
